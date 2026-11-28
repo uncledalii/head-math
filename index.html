@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171513">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Head Math">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Head Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp, calm drill coach for deal numbers; no fluff
+   IDEA: a flash card from a negotiator's pocket deck, one figure at a time
+   PICTURE: the live question card itself, large, at the top
+   COLOUR and TYPE: stone ground, black ink, brick accent; Schibsted Grotesk throughout
+   LAYOUT: one column: card, then weak-spot table, then shortcut sheet */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#efe9e1);--mute:light-dark(#5d5852,#a39b91);--line:light-dark(#cfcac2,#3a352f);--acc:light-dark(#c8371e,#ee5b40);--good:light-dark(#1f7a3a,#4cc274);--near:light-dark(#8a5e00,#e0b040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:calc(clamp(20px,4vw,44px) + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(4vw,14px,env(safe-area-inset-left))}
+html,body{-webkit-tap-highlight-color:transparent}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:6px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:500 14px/1 inherit;font-family:inherit;padding:0 14px;height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--panel);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:10px}
+#time{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+#q{font-size:clamp(22px,5vw,28px);line-height:1.25;font-weight:700;margin:0 0 20px;text-wrap:balance;min-height:2.5em}
+.inrow{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:4px}
+#ans{flex:1;font:700 32px/1.2 inherit;font-family:inherit;border:0;background:transparent;color:var(--ink);padding:6px 0;outline:none;width:100%}
+#ans::placeholder{color:var(--line)}
+#unit{color:var(--mute);font-weight:700;font-size:18px;white-space:nowrap}
+.inrow:focus-within{border-color:var(--acc)}
+.btns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:18px}
+button.big{font:700 17px/1 inherit;font-family:inherit;height:54px;border-radius:12px;border:0;cursor:pointer}
+#go{background:var(--acc);color:#fff}
+#skip{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;border-left:5px solid var(--mute);background:color-mix(in srgb,var(--mute) 10%,transparent)}
+.fb.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.fb.near{border-color:var(--near);background:color-mix(in srgb,var(--near) 14%,transparent)}
+.fb.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+#verdict{font-weight:700;margin:0 0 4px}#tip{margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 8px}
+.nums div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.nums b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--mute)}
+h2{font-size:22px;margin:34px 0 4px;line-height:1.2}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em 3.2em;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b,.row small{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.row small{color:var(--mute);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools button{font:600 15px/1 inherit;font-family:inherit;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tools button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#msg{color:var(--mute);font-size:14px;margin:8px 0 0;min-height:1.2em}
+details{background:var(--panel);border-radius:12px;margin-bottom:8px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+details ul{margin:0 0 14px;padding-left:18px}details li{margin-bottom:6px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em 3em;}.row small{display:none}}
+@media(prefers-reduced-motion:no-preference){.card.pop{animation:pop .25s ease}@keyframes pop{from{transform:translateY(6px);opacity:.6}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Head math</h1>
+  <p class="sub">Business figures in your head, in under 10 seconds.</p>
+  <div class="chips" id="chips"></div>
+
+  <div class="card" id="card">
+    <div class="meta"><span id="topic"></span><span id="time">0s</span></div>
+    <p id="q"></p>
+    <form id="f" autocomplete="off">
+      <div class="inrow"><input id="ans" inputmode="decimal" placeholder="Answer" aria-label="Your answer"><span id="unit"></span></div>
+      <div class="btns"><button class="big" id="go">Check</button><button class="big" type="button" id="skip">Skip</button></div>
+    </form>
+    <div class="fb" id="fb" hidden><p id="verdict"></p><p id="tip"></p></div>
+  </div>
+
+  <div class="nums">
+    <div><b id="streak">0</b><span>Streak</span></div>
+    <div><b id="best">0</b><span>Best streak</span></div>
+    <div><b id="acc">–</b><span>Accuracy</span></div>
+  </div>
+
+  <h2>Where you're weak</h2>
+  <p class="note">Accuracy and average time per topic. Within 1% counts as correct.</p>
+  <div id="rows"></div>
+  <div class="tools"><button class="pri" id="weak" type="button">Drill my weakest topic</button><button id="reset" type="button">Reset stats</button></div>
+  <p id="msg"></p>
+
+  <h2>The shortcuts</h2>
+  <p class="note">Learn these, then drill until they're automatic.</p>
+  <details><summary>Percentages</summary><ul>
+    <li>10% = move the decimal one place. Build everything else from it: 5% = half of 10%, 15% = 10% + 5%, 30% = 3 × 10%.</li>
+    <li>25% = ÷4, 12.5% = ÷8, 20% = ÷5, 50% = ÷2.</li>
+    <li>x% of y = y% of x. 8% of 50 = 50% of 8 = 4.</li></ul></details>
+  <details><summary>VAT 21% (NL)</summary><ul>
+    <li>Excl. → incl.: add 20%, then add 1%. €500 → 500 + 100 + 5 = €605.</li>
+    <li>Incl. → excl.: ÷1.21. The VAT inside an incl. price is about 17.4% of it.</li>
+    <li>Always ask: "Is that incl. or excl. VAT?" before agreeing to any number.</li></ul></details>
+  <details><summary>Margin & markup</summary><ul>
+    <li>Margin = profit ÷ price. Markup = profit ÷ cost.</li>
+    <li>Price for a target margin = cost ÷ (1 − margin). 40% margin on €30 cost → 30 ÷ 0.6 = €50.</li>
+    <li>Markup 25/50/100% = margin 20/33/50%.</li></ul></details>
+  <details><summary>Discounts</summary><ul>
+    <li>Pay what's left: 30% off = × 0.7.</li>
+    <li>Stacked discounts multiply: 20% then 10% = 0.8 × 0.9 = 0.72, so 28% off, not 30%.</li>
+    <li>A 20% discount on a 40% margin wipes out half your profit. Trade discounts for something (upfront payment, bigger scope).</li></ul></details>
+  <details><summary>Equity & valuation</summary><ul>
+    <li>Post-money = pre-money + investment. Investor % = investment ÷ post-money.</li>
+    <li>"€50k for 10%" means €500k post, €450k pre.</li>
+    <li>Dilution: your new % = old % × (1 − % sold). 60% after selling 25% → 45%.</li></ul></details>
+  <details><summary>Break-even</summary><ul>
+    <li>Contribution per unit = price − variable cost.</li>
+    <li>Break-even units = fixed costs ÷ contribution.</li></ul></details>
+  <details><summary>Rates & income</summary><ul>
+    <li>Day rate = monthly target ÷ billable days (count only days you can actually bill).</li>
+    <li>Effective hourly = fee ÷ all hours, including calls and revisions.</li>
+    <li>A month is ~4.33 weeks; a year has ~52.</li></ul></details>
+  <details><summary>ROI & payback</summary><ul>
+    <li>ROI = (return − cost) ÷ cost.</li>
+    <li>Payback = investment ÷ monthly profit.</li></ul></details>
+  <details><summary>Growth & trading</summary><ul>
+    <li>Rule of 72: years to double = 72 ÷ yearly %.</li>
+    <li>Growth compounds: +10% twice = × 1.21, not × 1.20.</li>
+    <li>Recovering a loss: −20% needs +25%, −50% needs +100%.</li></ul></details>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const f=n=>(Math.round(n*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2});
+const e=n=>'€'+f(n);
+const fmtU=(a,u)=>u==='€'?e(a):u==='%'?f(a)+'%':u==='€k'?'€'+f(a)+'k':f(a)+' '+u;
+
+const T=[
+{id:'pct',name:'Percentages',g:[
+()=>{const p=P([5,10,15,20,25,30,40,60,75,12.5]);const b=p===12.5?R(2,30)*80:R(4,48)*50;const a=b*p/100;
+const how={5:'10%, then halve',10:'move the decimal one place',15:'10% plus half of that',20:'10%, doubled',25:'divide by 4',30:'10% times 3',40:'10% times 4',60:'half, plus 10%',75:'the whole minus a quarter',12.5:'divide by 8'}[p];
+return{q:`What is ${p}% of ${e(b)}?`,a,u:'€',tip:`${p}% = ${how}. 10% of ${e(b)} is ${e(b/10)}, so ${e(a)}.`}},
+()=>{const p=P([5,10,20,25,40,50,75]);const y=R(2,20)*100;const x=y*p/100;
+return{q:`${e(x)} is what % of ${e(y)}?`,a:p,u:'%',tip:`Make it a fraction and simplify: ${f(x)}/${f(y)} = ${p}/100. Know these by heart: ½ = 50, ¼ = 25, ⅕ = 20, 1/10 = 10, 1/20 = 5.`}}]},
+{id:'vat',name:'VAT 21%',g:[
+()=>{const b=R(2,40)*50;return{q:`Your quote is ${e(b)} excl. VAT. Price incl. 21%?`,a:b*1.21,u:'€',tip:`Add 20%, then 1%: ${f(b)} + ${f(b*.2)} + ${f(b*.01)} = ${e(b*1.21)}.`}},
+()=>{const b=R(2,40)*50,i=b*1.21;return{q:`Client's budget is ${e(i)} incl. VAT. What do you invoice before VAT?`,a:b,u:'€',tip:`Divide by 1.21: ${e(i)} ÷ 1.21 = ${e(b)}. Check: ${e(b)} + 20% + 1% = ${e(i)}.`}},
+()=>{const b=R(2,40)*50;return{q:`How much VAT on a ${e(b)} invoice?`,a:b*.21,u:'€',tip:`20% + 1%: ${f(b*.2)} + ${f(b*.01)} = ${e(b*.21)}.`}}]},
+{id:'mar',name:'Margin & markup',g:[
+()=>{const m=P([20,25,30,40,50,60]),p=R(2,20)*20,c=p*(1-m/100);return{q:`You buy for ${e(c)} and sell for ${e(p)}. Gross margin?`,a:m,u:'%',tip:`Profit ${e(p-c)} ÷ price ${e(p)} = ${m}%. Margin divides by the price, not the cost.`}},
+()=>{const m=P([20,25,40,50,60,75,80]),p=R(2,20)*20,c=p*(1-m/100);return{q:`Cost is ${e(c)}. You want a ${m}% margin. What price?`,a:p,u:'€',tip:`Price = cost ÷ (1 − margin) = ${f(c)} ÷ ${f(1-m/100)} = ${e(p)}. Just adding ${m}% to cost gives ${e(c*(1+m/100))}, which is a smaller margin.`}},
+()=>{const[k,m]=P([[20,16.7],[25,20],[50,33.3],[100,50],[200,66.7]]);return{q:`A ${k}% markup equals what margin?`,a:m,u:'%',tol:.6,tip:`Margin = markup ÷ (1 + markup) = ${f(k/100)} ÷ ${f(1+k/100)} ≈ ${m}%. Markup always sounds bigger than margin.`}}]},
+{id:'dis',name:'Discounts',g:[
+()=>{const d=P([10,15,20,25,30,40]),p=R(2,30)*20,a=p*(1-d/100);return{q:`${e(p)} with ${d}% off?`,a,u:'€',tip:`${d}% of ${e(p)} is ${e(p*d/100)}, so you pay ${e(a)} (${100-d}%).`}},
+()=>{const d=P([10,20,25,40,50]),o=R(2,30)*20,s=o*(1-d/100);return{q:`After ${d}% off it costs ${e(s)}. Original price?`,a:o,u:'€',tip:`${e(s)} is ${100-d}% of the original: ${f(s)} ÷ ${f(1-d/100)} = ${e(o)}. Adding ${d}% back gives ${e(s*(1+d/100))}, too low.`}},
+()=>{const a1=P([10,20,25,30,50]),a2=P([10,20,25]),k=(100-a1)*(100-a2)/100,t=100-k;return{q:`${a1}% off, then another ${a2}% off. Total discount?`,a:t,u:'%',tol:.6,tip:`Not ${a1+a2}%. Multiply what you keep: ${100-a1}% × ${100-a2}% = ${f(k)}% kept, so ${f(t)}% off.`}}]},
+{id:'eq',name:'Equity & valuation',g:[
+()=>{const pc=P([10,20,25,40,50]),post=R(2,20)*100,i=post*pc/100;return{q:`Investor puts in €${f(i)}k at a €${f(post-i)}k pre-money valuation. What % do they get?`,a:pc,u:'%',tip:`Post-money = pre + cash = €${f(post)}k. Their share = ${f(i)} ÷ ${f(post)} = ${pc}%. Dividing by pre-money overstates it.`}},
+()=>{const o=P([100,80,60,50,40]),g=P([10,20,25]),a=o*(1-g/100);return{q:`You own ${o}%. A new round sells ${g}% of the company. Your stake after?`,a,u:'%',tip:`Everyone keeps ${100-g}% of what they had: ${o}% × ${f(1-g/100)} = ${f(a)}%.`}},
+()=>{const p=P([5,10,20,25]),i=R(1,20)*10,post=i/(p/100);return{q:`Offer: €${f(i)}k for ${p}%. Post-money valuation?`,a:post,u:'€k',tip:`Post = cash ÷ share = ${f(i)}k ÷ ${f(p/100)} = €${f(post)}k. Pre-money (what the business is valued at before the cash) = €${f(post-i)}k.`}},
+()=>{const s=P([5,10,20,25,30,40]),v=R(1,20)*100;return{q:`You hold ${s}% of a company valued at €${f(v)}k. What's your stake worth?`,a:v*s/100,u:'€k',tip:`10% of ${f(v)}k is ${f(v/10)}k, so ${s}% = €${f(v*s/100)}k. That's paper value until someone actually buys.`}}]},
+{id:'be',name:'Break-even',g:[
+()=>{const c=P([5,10,15,20,25,40,50]),v=R(1,12)*5,p=v+c,u=R(2,30)*10,fx=c*u;return{q:`Fixed costs ${e(fx)}/month. You sell at ${e(p)}, each unit costs ${e(v)} to make. Units to break even?`,a:u,u:'units',tip:`Each sale contributes ${e(p)} − ${e(v)} = ${e(c)}. ${e(fx)} ÷ ${e(c)} = ${u} units.`}},
+()=>{const pr=P([60,65,150,200,250]),fx=pr*R(2,10);return{q:`Monthly costs are ${e(fx)} and one project pays ${e(pr)}. Projects needed to cover costs?`,a:fx/pr,u:'projects',tip:`${e(fx)} ÷ ${e(pr)} = ${fx/pr}. Everything above that is profit.`}}]},
+{id:'rate',name:'Rates & income',g:[
+()=>{const r=R(6,16)*25,d=P([10,12,15,16,20]),m=r*d;const sp={10:'÷10',12:'÷3, then ÷4',15:'÷3, then ÷5',16:'halve four times',20:'÷2, then ÷10'}[d];return{q:`You want ${e(m)}/month and have ${d} billable days. Day rate?`,a:r,u:'€/day',tip:`${e(m)} ÷ ${d} = ${e(r)}. Split it: ÷${d} = ${sp}.`}},
+()=>{const h=P([8,10,12,16,20,25,40]),hr=R(5,24)*5,F=hr*h;return{q:`Project fee ${e(F)}, takes ${h} hours in total. Effective hourly rate?`,a:hr,u:'€/hr',tip:`${e(F)} ÷ ${h} = ${e(hr)}/hr. Count calls and revisions in the hours.`}},
+()=>{const hr=P([12,13,14,15,16,18,20]),h=P([12,16,20,24]),a=hr*h*4;return{q:`${e(hr)}/hr at ${h} hours a week. Income over 4 weeks?`,a,u:'€',tip:`${hr} × ${h} = ${e(hr*h)}/week, × 4 = ${e(a)}. A calendar month is ~4.33 weeks, so about ${e(Math.round(hr*h*4.33))}.`}}]},
+{id:'roi',name:'ROI & payback',g:[
+()=>{const s=R(1,20)*500,r=P([10,20,25,30,50,60,100,150]),b=s*(1+r/100);return{q:`You spend ${e(s)} on a campaign and it brings in ${e(b)} (no other costs). ROI?`,a:r,u:'%',tip:`Gain ${e(b-s)} ÷ cost ${e(s)} = ${r}%. ROI uses the gain, not the total returned.`}},
+()=>{const mo=R(2,20)*50,m=P([3,4,6,8,10,12,18,24]),i=mo*m;return{q:`A ${e(i)} investment earns ${e(mo)}/month profit. Payback in months?`,a:m,u:'months',tip:`${e(i)} ÷ ${e(mo)} = ${m} months.`}}]},
+{id:'gr',name:'Growth & trading',g:[
+()=>{const r=P([3,4,6,8,9,12,18,24]);return{q:`At ${r}% a year, roughly how many years to double?`,a:72/r,u:'years',tol:.3,tip:`Rule of 72: 72 ÷ ${r} = ${f(72/r)}. Works per month for monthly rates too.`}},
+()=>{const x=R(1,20)*1000,g=P([5,10,20,50]),y1=x*(1+g/100),y2=y1*(1+g/100);return{q:`${e(x)} grows ${g}% a year for 2 years. End value?`,a:y2,u:'€',tip:`Year 1: ${e(x)} + ${g}% = ${e(y1)}. Year 2: ${e(y1)} + ${g}% = ${e(y2)}. Not ${e(x*(1+2*g/100))}: growth compounds.`}},
+()=>{const[l,a]=P([[10,11.1],[20,25],[25,33.3],[40,66.7],[50,100]]);return{q:`Your account drops ${l}%. What gain gets you back to even?`,a,u:'%',tol:.6,tip:`After −${l}% you have ${100-l}% left. Gain needed = ${l} ÷ ${100-l} ≈ ${a}%. Losses cost more than they look.`}}]}
+];
+
+let S={};try{S=JSON.parse(localStorage.getItem('hm1')||'{}')||{}}catch(_){S={}}
+S.t=S.t||{};S.best=S.best||0;
+const save=()=>{try{localStorage.setItem('hm1',JSON.stringify(S))}catch(_){}};
+let sel=new Set(T.map(t=>t.id)),cur=null,start=0,done=false,streak=0,tick=null,resetArm=false;
+
+const drawChips=()=>{const all=sel.size===T.length;
+$('#chips').innerHTML=`<button type="button" class="chip ${all?'on':''}" data-id="all">All</button>`+T.map(t=>`<button type="button" class="chip ${!all&&sel.has(t.id)?'on':''}" data-id="${t.id}">${t.name}</button>`).join('')};
+
+const next=()=>{const id=P([...sel]);const t=T.find(x=>x.id===id);const q=P(t.g)();q.a=Math.round(q.a*100)/100;
+cur={...q,t:t.id};done=false;
+$('#topic').textContent=t.name;$('#q').textContent=q.q;$('#unit').textContent=q.u;
+$('#ans').value='';$('#fb').hidden=true;$('#go').textContent='Check';
+const c=$('#card');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+start=performance.now();clearInterval(tick);$('#time').textContent='0s';
+tick=setInterval(()=>{$('#time').textContent=Math.floor((performance.now()-start)/1000)+'s'},250)};
+
+const parse=v=>{v=String(v).trim().toLowerCase().replace(/[€%\s]/g,'');if(!v)return NaN;let m=1;
+if(v.endsWith('k')){m=1e3;v=v.slice(0,-1)}else if(v.endsWith('m')){m=1e6;v=v.slice(0,-1)}
+if(/^\d*,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');
+let n=parseFloat(v)*m;if(cur.u==='€k'&&m>1)n/=1e3;return n};
+
+const check=()=>{const n=parse($('#ans').value);if(isNaN(n)){$('#ans').focus();return}
+clearInterval(tick);const s=(performance.now()-start)/1000,a=cur.a,d=Math.abs(n-a);
+const tol=cur.tol??Math.max(.01,Math.abs(a)*.01),ok=d<=tol,close=!ok&&d<=Math.abs(a)*.05;
+const st=S.t[cur.t]||(S.t[cur.t]={n:0,ok:0,s:0});st.n++;st.s+=s;
+if(ok){st.ok++;streak++;S.best=Math.max(S.best,streak)}else streak=0;save();
+const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':close?'near':'bad');
+const ans=fmtU(a,cur.u);
+$('#verdict').textContent=ok?`Correct in ${s.toFixed(1)}s`+(s>10?'. Now get it under 10.':'.'):close?`Close. Exact: ${ans}`:`Not quite. Answer: ${ans}`;
+$('#tip').textContent=cur.tip;done=true;$('#go').textContent='Next';drawStats()};
+
+const drawStats=()=>{$('#streak').textContent=streak;$('#best').textContent=S.best;let N=0,O=0;
+$('#rows').innerHTML=T.map(t=>{const s=S.t[t.id];if(s){N+=s.n;O+=s.ok}const pc=s?Math.round(s.ok/s.n*100):0;
+return `<div class="row"><span>${t.name}</span><div class="bar"><i style="width:${pc}%"></i></div><b>${s?pc+'%':'–'}</b><small>${s?(s.s/s.n).toFixed(1)+'s':''}</small></div>`}).join('');
+$('#acc').textContent=N?Math.round(O/N*100)+'%':'–'};
+
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const id=b.dataset.id;
+if(id==='all')sel=new Set(T.map(t=>t.id));
+else if(sel.size===T.length)sel=new Set([id]);
+else{sel.has(id)?sel.delete(id):sel.add(id);if(!sel.size)sel=new Set(T.map(t=>t.id))}
+drawChips();next()});
+
+$('#f').addEventListener('submit',ev=>{ev.preventDefault();done?next():check()});
+$('#skip').addEventListener('click',()=>{streak=0;drawStats();next()});
+
+$('#weak').addEventListener('click',()=>{const c=T.filter(t=>S.t[t.id]&&S.t[t.id].n>=3).sort((x,y)=>{const a=S.t[x.id],b=S.t[y.id];return a.ok/a.n-b.ok/b.n||b.s/b.n-a.s/a.n});
+if(!c.length){$('#msg').textContent='Answer at least 3 questions in a topic first.';return}
+sel=new Set([c[0].id]);$('#msg').textContent=`Drilling ${c[0].name}.`;drawChips();next();window.scrollTo({top:0,behavior:'smooth'})});
+
+$('#reset').addEventListener('click',ev=>{if(!resetArm){resetArm=true;ev.target.textContent='Tap again to reset';setTimeout(()=>{resetArm=false;ev.target.textContent='Reset stats'},3000);return}
+S={t:{},best:0};streak=0;save();resetArm=false;ev.target.textContent='Reset stats';$('#msg').textContent='Stats cleared.';drawStats()});
+
+drawChips();drawStats();next();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
