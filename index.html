@@ -115,6 +115,28 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
 .bd.off{opacity:.4}.bd.off .ic{background:var(--line);color:var(--mute)}
 #msg{color:var(--mute);font-size:14px;min-height:1.2em;margin:8px 0 0}
 /* learn */
+.card{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:19px;line-height:1.25}
+.card>p{margin:0 0 10px;color:var(--soft);line-height:1.5}
+.card .kick,.kick{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.hook{border:1px solid rgba(238,91,64,.35)}
+.fig{background:var(--bg);border-radius:12px;padding:14px 12px 10px;margin:12px 0 8px}
+.fig svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.cap{font-size:13px!important;color:var(--mute)!important;margin:0 0 6px!important}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbl{margin:8px 0 4px}.tbl div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+.tbl div span:first-child{color:var(--ink);font-weight:700}.tbl .th span{color:var(--mute)!important;font-weight:600!important;font-size:12.5px}
+.ex{background:var(--bg);border-radius:12px;padding:14px;margin-top:12px}.ext{margin:0;font-weight:700}
+.ex .steps li::before{background:var(--acc);color:#fff}
+.warn{border-left:4px solid var(--near)}.deal{background:rgba(240,194,75,.08)}
+.qz{border-top:1px solid var(--line);padding:12px 0 4px}.qq{margin:0 0 4px;font-weight:700;color:var(--ink)}
+.qz button{display:block;width:100%;text-align:left;min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;padding:10px 14px;margin-top:8px;font-size:16px}
+.qz button.right{border-color:var(--good);background:rgba(76,194,116,.15)}.qz button.wrong{border-color:var(--acc);background:rgba(238,91,64,.12)}
+.qw{margin:10px 0 4px;font-size:14px;color:var(--soft)}
+.tcard.start{border:1px solid var(--gold)}
+.formula{background:transparent;border:0;padding:0}
+
 .tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:0;border-radius:14px;padding:14px 16px;margin-bottom:8px}
 .tcard b{font-size:17px}.tcard span:not(.st){grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.35}
 .back{background:none;border:0;color:var(--mute);font-size:15px;padding:6px 0;min-height:44px;margin:-10px 0 4px}
@@ -178,7 +200,7 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
 <section class="screen" id="s-learn" hidden>
   <div class="scroll" id="llist">
     <h1>Learn</h1>
-    <p class="sub">Each topic: the idea, the formula, a worked example, the trap, and how to use it in a deal.</p>
+    <p class="sub">Picture it, see it step by step, then test yourself. Start with Head tricks.</p>
     <div id="tlist"></div>
   </div>
   <div class="scroll" id="lesson" hidden></div>
@@ -203,7 +225,7 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
     <div id="hist"></div>
     <button class="ghost" id="reset" type="button" style="margin-top:22px">Reset all progress</button>
     <p id="msg"></p>
-    <p class="note" style="margin-top:18px;text-align:center">Head Math · version 4 (3 Dec)</p>
+    <p class="note" style="margin-top:18px;text-align:center">Head Math · version 5 (3 Dec)</p>
   </div>
 </section>
 </div>
@@ -307,59 +329,170 @@ s:[[`Year 1: ${g}% of ${e(x)} = ${e(x*g/100)}, so you have ${e(y1)}`,'Add the gr
 s:[[`Pretend you start with €100. After −${l}%: €${100-l}`,'Using €100 makes the % and the euros the same number.'],[`To get back to €100 you need +€${l}`,''],[`€${l} out of €${100-l} ${Number.isInteger(a)?'=':'≈'} ${a}%`,'The gain is measured on the smaller amount, so the % is bigger than the loss.']],w:'Losses cost more than they look. Protect the downside first.'}}]}
 ];
 
+/* ---------- diagrams (inline SVG) ---------- */
+const C={acc:'#ee5b40',gold:'#f0c24b',good:'#4cc274',blue:'#5aa9e6',dim:'#4a443d',ink:'#efe9e1',mute:'#a39b91',line:'#3a352f'};
+const DARK=[C.gold,C.good,C.blue];
+const svg=(H,inner)=>`<svg viewBox="0 0 340 ${H}" width="100%" role="img" style="display:block">${inner}</svg>`;
+const tx=(x,y,t,o)=>`<text x="${x.toFixed?x.toFixed(1):x}" y="${y}" ${o}>${esc(t)}</text>`;
+const stack=(rows,max)=>{const rh=30;let y=18,o='';
+for(const r of rows){o+=tx(0,y-7,r.l,`font-size="12.5" fill="${C.mute}"`);let x=0;
+for(const s of r.s){const w=s.v/max*340,c=s.c||C.dim;
+o+=`<rect x="${(x+.75).toFixed(1)}" y="${y}" width="${Math.max(w-1.5,1).toFixed(1)}" height="${rh}" rx="5" fill="${c}"${s.d?` fill-opacity=".15" stroke="${c}" stroke-dasharray="4 3"`:''}/>`;
+if(s.t){if(s.t.length*7+10<w)o+=tx(x+w/2,y+rh/2+4.5,s.t,`text-anchor="middle" font-size="12.5" font-weight="700" fill="${s.d||c===C.dim?C.ink:DARK.includes(c)?'#171513':'#fff'}"`);
+else{const hw=s.t.length*3.2;o+=tx(Math.min(Math.max(x+w/2,hw),340-hw),y+rh+14,s.t,`text-anchor="middle" font-size="11.5" fill="${C.ink}"`)}}
+x+=w}
+y+=rh+34}
+return svg(y-16,o)};
+const grid=(a,b)=>{let o='';const s=26,g=3,x0=(340-(10*s+9*g))/2;for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;o+=`<rect x="${x0+c*(s+g)}" y="${r*(s+g)}" width="${s}" height="${s}" rx="4" fill="${i<a?C.acc:i<a+b?C.gold:C.dim}"/>`}return svg(10*s+9*g,o)};
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.sin(a*2*Math.PI),cy-r*Math.cos(a*2*Math.PI)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1-a0>.5?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`};
+const pieG=(cx,sl,lab)=>{const tot=sl.reduce((a,s)=>a+s.v,0);let a=0,o='';for(const s of sl){const fr=s.v/tot;o+=fr>.999?`<circle cx="${cx}" cy="78" r="70" fill="${s.c}"/>`:`<path d="${arc(cx,78,70,a,a+fr)}" fill="${s.c}" stroke="#171513" stroke-width="2"/>`;a+=fr}return o+tx(cx,172,lab,`text-anchor="middle" font-size="12.5" fill="${C.mute}"`)};
+const lg=sl=>`<div class="lg">${sl.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.t)}</span>`).join('')}</div>`;
+const pies=(a,la,b,lb)=>svg(180,pieG(82,a,la)+`<path d="M160 78h18m-6-6 6 6-6 6" stroke="${C.mute}" stroke-width="2" fill="none"/>`+pieG(258,b,lb))+lg([...a,...b].filter((s,i,arr)=>arr.findIndex(x=>x.t===s.t)===i));
+const beChart=(fx,per,max)=>{const l=10,b=176,t=16,r=330,X=u=>l+u/max*(r-l),Y=v=>b-v/(per*max)*(b-t),be=fx/per;
+let o=`<line x1="${l}" y1="${b}" x2="${r}" y2="${b}" stroke="${C.line}" stroke-width="2"/>`;
+o+=`<polygon points="${X(0)},${Y(0)} ${X(be)},${Y(fx)} ${X(0)},${Y(fx)}" fill="${C.acc}" fill-opacity=".14"/>`;
+o+=`<polygon points="${X(be)},${Y(fx)} ${X(max)},${Y(per*max)} ${X(max)},${Y(fx)}" fill="${C.good}" fill-opacity=".18"/>`;
+o+=`<line x1="${l}" y1="${Y(fx)}" x2="${r}" y2="${Y(fx)}" stroke="${C.acc}" stroke-width="3"/>`+tx(l+2,Y(fx)-8,`Pitch rent: €${fx}`,`font-size="12" font-weight="700" fill="${C.acc}"`);
+o+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(max)}" y2="${Y(per*max)}" stroke="${C.good}" stroke-width="3"/>`+tx(r,Y(per*max)-6,`€${per} per player`,`text-anchor="end" font-size="12" font-weight="700" fill="${C.good}"`);
+o+=tx(X(be*.32),Y(fx)+34,'not paid off yet',`text-anchor="middle" font-size="11" fill="${C.mute}"`)+tx(X(max)-4,Y(fx)-8,'profit',`text-anchor="end" font-size="11" fill="${C.good}"`);
+o+=`<line x1="${X(be)}" y1="${Y(fx)}" x2="${X(be)}" y2="${b}" stroke="${C.gold}" stroke-dasharray="4 3" stroke-width="2"/><circle cx="${X(be)}" cy="${Y(fx)}" r="7" fill="${C.gold}"/>`+tx(X(be),b+18,`${be} players = break-even`,`text-anchor="middle" font-size="12" font-weight="700" fill="${C.gold}"`);
+return svg(200,o)};
+const cal=()=>{let o='';const s=40,g=6,x0=(340-(7*s+6*g))/2;['M','T','W','T','F','S','S'].forEach((d,i)=>o+=tx(x0+i*(s+g)+s/2,12,d,`text-anchor="middle" font-size="11" fill="${C.mute}"`));
+for(let w=0;w<4;w++)for(let d=0;d<7;d++){const c=d>4?C.line:(d===4||(w===0&&d===0))?C.gold:C.acc;o+=`<rect x="${x0+d*(s+g)}" y="${20+w*(s+g)}" width="${s}" height="${s}" rx="6" fill="${c}"/>`}
+return svg(20+4*(s+g),o)+lg([{c:C.acc,t:'15 paid sessions'},{c:C.gold,t:'5 days planning & sales'},{c:C.line,t:'weekend'}])};
+const B=(n,v,c,t)=>Array.from({length:n},()=>({v,c,t}));
+
 /* ---------- lessons ---------- */
+const ORDER=['tools','pct','vat','mar','dis','eq','be','rate','roi','gr'];
+const NAMES={tools:'Head tricks'};
 const L={
-pct:{idea:'A percentage means "per hundred". Find 10% first, then build every other percentage from it.',formula:['X% of Y = Y × X ÷ 100','What % is A of B? = A ÷ B × 100'],
-ex:{t:'15% of €2,400',s:['10% of €2,400 = €240 (move the decimal one place left)','5% is half of that = €120','15% = €240 + €120 = €360']},
-fast:['25% = divide by 4. 20% = divide by 5. 12.5% = divide by 8.','Flip it when it\'s easier: 4% of 75 = 75% of 4 = 3.','For "what %", simplify the fraction: 30 out of 120 = 1/4 = 25%.'],
-trap:'The whole always goes at the bottom. "What % is 30 of 120?" is 30 ÷ 120, not the other way round.',
-deal:'"You\'re asking for 15% off a €2,400 project. That\'s €360 out of my fee."'},
-vat:{idea:'Most services in the Netherlands carry 21% VAT. Clients usually talk incl. VAT, but you keep the excl. amount. Know both.',formula:['Incl. = excl. × 1.21','Excl. = incl. ÷ 1.21','VAT = excl. × 0.21'],
-ex:{t:'€800 excl. → incl.',s:['20% of €800 = €160','1% of €800 = €8','€800 + €160 + €8 = €968']},
-fast:['× 1.21 is just "add 20%, then add 1%".','Going back: the VAT inside an incl. price is a bit more than a sixth of it (about 17.4%).','€1,210 incl. = €1,000 excl. Use it as your anchor.'],
+tools:{idea:'Almost every business sum in your head uses the same seven tricks. Learn these first and every other topic gets easier.',
+hook:{t:'You already know fractions from football',x:'A match is 90 minutes. Half-time is at 45: that\'s 50%. A quarter of the match is 22.5 minutes (25%). A tenth is 9 minutes (10%).\nBusiness percentages work exactly the same way. You split the whole into equal blocks.',
+fig:()=>stack([{l:'90-minute match in halves (2 × 50%)',s:[{v:45,c:C.acc,t:'1st half 45'},{v:45,c:C.blue,t:'2nd half 45'}]},{l:'In quarters (4 × 25%)',s:B(4,22.5,C.gold,'22.5').map((x,i)=>({...x,c:i%2?C.good:C.gold}))},{l:'In tenths (10 × 10%)',s:B(10,9,C.acc,'9').map((x,i)=>({...x,c:i%2?C.dim:C.acc}))}],90)},
+sec:[
+{h:'Trick 1 · Know the key fractions by heart',x:'These come up all the time. Once you know them, you never have to work out 25% or 20% again.',tbl:[['Fraction','Percent','How to do it'],['½','50%','halve'],['¼','25%','halve twice'],['¾','75%','whole minus a quarter'],['⅕','20%','10%, doubled'],['1/10','10%','move the decimal'],['1/20','5%','10%, then halve'],['⅛','12.5%','halve three times'],['⅓','33.3%','÷ 3'],['⅔','66.7%','÷ 3, then double']]},
+{h:'Trick 2 · Move the decimal',x:'Dividing by 10 moves the decimal one place to the left. Dividing by 100 moves it two places. Multiplying moves it to the right.',ex:{t:'€3,450',s:[['10% = €345','One place left.'],['1% = €34.50','Two places left.'],['€34.50 × 100 = €3,450','Two places right takes you back.']]}},
+{h:'Trick 3 · The 80/20 trick: getting back to 100%',x:'This is the one that confuses most people. You know a number is 80% of something, and you need the full 100%.\nThink in blocks of 20%. 80% is 4 blocks. 100% is 5 blocks. So you need one more block, and one block is a quarter of what you already have (1 out of 4).',
+fig:()=>stack([{l:'What you have: €80 = 80% = 4 blocks',s:B(4,20,C.acc,'€20')},{l:'The full 100% = 5 blocks',s:[...B(4,20,C.acc,'€20'),{v:20,c:C.gold,t:'+€20'}]}],100),
+ex:{t:'After 20% off, a shirt costs €80. What was the price before?',s:[['€80 is 80% of the original, which is 4 blocks of 20%','100% − 20% = 80%, and 80 ÷ 20 = 4 blocks.'],['One block = €80 ÷ 4 = €20','Split what you have into its 4 blocks.'],['Add the missing block: €80 + €20 = €100','5 blocks make the full 100%.']]},
+list:['75% → 100%: you have 3 blocks of 25%. Add one more block, which means adding a third.','60% → 100%: you have 3 blocks of 20%. Add two more blocks, which means adding two-thirds.','50% → 100%: double it.','90% → 100%: you have 9 blocks of 10%. Add one more block, which means adding a ninth.']},
+{h:'Trick 4 · Split a hard division into two easy ones',x:'Awkward numbers are easier as two small steps.',list:['÷ 15 = ÷ 3, then ÷ 5. €3,000 → 1,000 → 200.','÷ 12 = ÷ 3, then ÷ 4. €2,400 → 800 → 200.','÷ 16 = halve four times. €4,800 → 2,400 → 1,200 → 600 → 300.','÷ 25 = × 4, then ÷ 100. €3,000 × 4 = 12,000 → 120.','÷ 5 = × 2, then ÷ 10. €340 × 2 = 680 → 68.']},
+{h:'Trick 5 · Build any % from 10% and 1%',x:'Find 10% (decimal one place) and 1% (two places). Then double, add or subtract.',ex:{t:'21% of €800',s:[['10% = €80, so 20% = €160','Double the 10%.'],['1% = €8','Decimal two places left.'],['21% = €160 + €8 = €168','Add the pieces.']]},list:['35% = 3 × 10% + 5%','90% = the whole minus 10%','99% = the whole minus 1%']},
+{h:'Trick 6 · Flip it',x:'X% of Y is always the same as Y% of X. Use whichever is easier.',list:['8% of 50 = 50% of 8 = 4','16% of 25 = 25% of 16 = 4','4% of 75 = 75% of 4 = 3']},
+{h:'Trick 7 · Round it, then fix it',x:'Turn an ugly number into a round one, do the easy sum, then correct.',list:['€49 × 6 = €50 × 6 − €6 = €294','€198 × 4 = €200 × 4 − €8 = €792','€1,990 + €1,990 = €4,000 − €20 = €3,980']}],
+trap:'For the 80/20 trick, don\'t add 20% of the €80 (that gives €96). The missing block is a quarter of what you have, not a fifth.',
+deal:'When a client says "it was 20% off", you can tell instantly what it cost before: add a quarter.',
+quiz:[{q:'A laptop costs €600 after 25% off. What was the original price?',o:['€750','€800','€825'],a:1,w:'€600 is 75% = 3 blocks of 25%. One block = €200. Add one more block: €800.'},{q:'What is 12.5% of €640?',o:['€64','€80','€72'],a:1,w:'12.5% = ⅛. Halve three times: 640 → 320 → 160 → 80.'},{q:'€4,500 ÷ 15 = ?',o:['€250','€300','€350'],a:1,w:'÷ 3 = 1,500, then ÷ 5 = 300.'}]},
+
+pct:{idea:'Per cent means "out of 100". Find 10% first, then build every other percentage from it.',
+hook:{t:'Picture a stand with 100 seats',x:'Imagine a stand with exactly 100 seats. 15% means 15 of those seats are filled: one full row of 10 (that\'s 10%) plus half a row (5%).',fig:()=>grid(10,5),cap:'Red = 10% (one full row). Gold = 5% (half a row). Together: 15%.'},
+formula:['X% of an amount = amount ÷ 100 × X','What % is A of B? = A ÷ B × 100'],
+sec:[
+{h:'Step by step: 15% of €2,400',x:'Split €2,400 into 10 equal blocks. Each block is 10% = €240.',fig:()=>stack([{l:'€2,400 in 10 blocks of 10%',s:B(10,240,C.dim,'240').map((x,i)=>i===0?{...x,c:C.acc}:x)},{l:'15% = one block + half a block',s:[{v:240,c:C.acc,t:'240'},{v:120,c:C.gold,t:'120'},{v:2040,c:C.dim,t:'the other 85%'}]}],2400),
+ex:{t:'15% of €2,400',s:[['10% = €240','Move the decimal one place left.'],['5% = €120','Half of the 10% block.'],['15% = €240 + €120 = €360','One block plus half a block.']]}},
+{h:'The other way round: what % is 30 of 120?',x:'Put the part over the whole, then see how many times the part fits into the whole.',fig:()=>stack([{l:'The whole: 120',s:B(4,30,C.dim,'30')},{l:'The part: 30 = 1 of 4 equal blocks',s:[{v:30,c:C.acc,t:'30'},{v:90,c:C.dim,d:1,t:'the rest'}]}],120),
+ex:{t:'What % is 30 of 120?',s:[['Part ÷ whole = 30 ÷ 120','The whole always goes at the bottom.'],['30 fits into 120 four times, so it\'s ¼','Simplify the fraction.'],['¼ = 25%','Use the fractions you know by heart.']]}},
+{h:'Quick builds',tbl:[['You need','Do this'],['5%','10%, halved'],['15%','10% + 5%'],['20%','10% × 2'],['25%','halve twice'],['30%','10% × 3'],['60%','50% + 10%'],['75%','whole − 25%']]}],
+trap:'The whole always goes at the bottom. "What % is 30 of 120?" is 30 ÷ 120, not 120 ÷ 30.',
+deal:'"You\'re asking for 15% off a €2,400 project. That\'s €360 out of my fee."',
+quiz:[{q:'15% of €1,800?',o:['€240','€270','€300'],a:1,w:'10% = 180, 5% = 90. Together: 270.'},{q:'What % is €45 of €180?',o:['20%','25%','40%'],a:1,w:'45 fits into 180 four times, so ¼ = 25%.'},{q:'4% of €75 (flip it)?',o:['€3','€4','€7.50'],a:0,w:'4% of 75 = 75% of 4 = 3.'}]},
+
+vat:{idea:'Most services in the Netherlands carry 21% VAT. Clients often talk incl. VAT, but you only keep the excl. part.',
+hook:{t:'Like a ticket with a booking fee',x:'A match ticket costs €100. On top comes a 21% booking fee: €21. The fan pays €121, but the club only keeps €100.\nVAT works the same way. The €21 goes to the Belastingdienst, not to you.',fig:()=>stack([{l:'What the client pays: €121',s:[{v:100,c:C.acc,t:'Your price €100'},{v:21,c:C.gold,t:'VAT €21'}]},{l:'What you keep',s:[{v:100,c:C.acc,t:'You keep €100'},{v:21,c:C.gold,d:1,t:'to the tax office'}]}],121)},
+formula:['Incl. = excl. × 1.21','Excl. = incl. ÷ 1.21','VAT = excl. × 0.21'],
+sec:[
+{h:'Adding VAT: × 1.21 = + 20% + 1%',x:'Multiplying by 1.21 sounds hard. Split it: add 20%, then add 1%.',fig:()=>stack([{l:'€800 + 20% + 1%',s:[{v:800,c:C.acc,t:'€800'},{v:160,c:C.gold,t:'+160'},{v:8,c:C.good,t:'+8'}]}],968),
+ex:{t:'€800 excl. → incl.',s:[['20% of €800 = €160','10% is €80, doubled.'],['1% of €800 = €8','Decimal two places left.'],['€800 + €160 + €8 = €968','Your price plus 21%.']]}},
+{h:'Removing VAT: the part people get wrong',x:'If the total is €1,210, the VAT is hidden inside it. You can\'t just take 21% off the total, because the 21% was worked out on your price (the smaller number), not on the total.',fig:()=>stack([{l:'Correct: total €1,210 = €1,000 + €210 VAT',s:[{v:1000,c:C.acc,t:'Your price €1,000'},{v:210,c:C.gold,t:'€210'}]},{l:'Wrong: total minus 21% of the total',s:[{v:956,c:C.dim,t:'Leaves only €956'},{v:254,c:C.acc,d:1,t:'−€254'}]}],1210),
+ex:{t:'€1,210 incl. → excl.',s:[['Your price + 21% = €1,210','The total is your price with 21% on top.'],['Undo it: €1,210 ÷ 1.21 = €1,000','Dividing by 1.21 undoes × 1.21.'],['Quick estimate: take off a sixth, then go a bit lower','€1,210 ÷ 6 ≈ €202, so ≈ €1,008. Nudge down to €1,000.']]}},
+{h:'Anchors to remember',tbl:[['Excl. VAT','Incl. VAT'],['€100','€121'],['€500','€605'],['€826','€1,000'],['€1,000','€1,210']]}],
 trap:'Removing VAT is not "minus 21%". €1,210 − 21% = €956, but the real excl. price is €1,000.',
-deal:'Always ask: "Is that budget incl. or excl. VAT?" A €1,000 incl. budget is only €826 for you.'},
-mar:{idea:'Margin is how much of the price is profit. Markup is how much you added on top of the cost. Same profit, different base.',formula:['Margin = profit ÷ price','Markup = profit ÷ cost','Price for a target margin = cost ÷ (1 − margin)'],
-ex:{t:'Cost €60, you want a 40% margin',s:['1 − 0.40 = 0.60','€60 ÷ 0.6 = €100','Check: profit €40 ÷ price €100 = 40%']},
-fast:['÷ 0.5 = double. ÷ 0.75 = add a third. ÷ 0.8 = add a quarter.','Markup 25% = 20% margin. Markup 50% = 33% margin. Markup 100% = 50% margin.'],
-trap:'Adding 40% to a €60 cost gives €84, which is only a 28.6% margin.',
-deal:'If a supplier says "we only add 50%", they keep a third of everything you pay.'},
-dis:{idea:'Think in terms of what\'s left to pay, not what\'s taken off.',formula:['Price after discount = price × (1 − discount)','Original price = sale price ÷ (1 − discount)'],
-ex:{t:'€240 with 25% off',s:['25% of €240 = €60 (divide by 4)','€240 − €60 = €180','Same as paying 75%: €240 × 0.75 = €180']},
-fast:['Stacked discounts multiply: 20% then 10% = 0.8 × 0.9 = 0.72, so 28% off.','After 20% off, adding 20% back does not restore the price: €100 → €80 → €96.'],
-trap:'A discount hits your profit much harder than your price. On a 40% margin, 10% off cuts your profit by a quarter.',
-deal:'Never give a discount for free. "I can do 10% off if you pay upfront" or "if we drop the second revision round".'},
-eq:{idea:'An investor buys a share of the company as it will be after their money goes in.',formula:['Post-money = pre-money + investment','Investor % = investment ÷ post-money','Post-money = investment ÷ investor %'],
-ex:{t:'Offer: €50k for 10%',s:['Post-money = €50k ÷ 0.10 = €500k','Pre-money = €500k − €50k = €450k','So they value your business at €450k before their cash']},
-fast:['Dilution: your new % = old % × (1 − % sold). Own 60%, sell 25% → 60 × 0.75 = 45%.','Your stake\'s value = your % × valuation.'],
+deal:'Always ask: "Is that budget incl. or excl. VAT?" A €1,000 incl. budget is only €826 for you.',
+quiz:[{q:'€300 excl. VAT. What\'s the price incl.?',o:['€351','€363','€321'],a:1,w:'20% = 60, 1% = 3. 300 + 63 = 363.'},{q:'€605 incl. VAT. What\'s your part?',o:['€478','€500','€484'],a:1,w:'€500 × 1.21 = €605. Taking 21% off gives €478, which is wrong.'},{q:'How much VAT on €2,000?',o:['€400','€420','€210'],a:1,w:'20% = 400 and 1% = 20. Together: 420.'}]},
+
+mar:{idea:'Margin is how much of the selling price is profit. Markup is how much you added on top of the cost. Same profit, different base.',
+hook:{t:'A player transfer',x:'A club buys a player for €60m and later sells him for €100m. Profit: €40m.\nMeasured against the selling price: €40m out of €100m = 40%. That\'s the margin.\nMeasured against the buying price: €40m out of €60m = 67%. That\'s the markup.',fig:()=>stack([{l:'Sold for €100m: margin compares profit to this',s:[{v:60,c:C.dim,t:'Cost €60m'},{v:40,c:C.good,t:'Profit €40m'}]},{l:'Bought for €60m: markup compares profit to this',s:[{v:60,c:C.blue,t:'Cost €60m'},{v:40,c:C.good,d:1,t:'+€40m on top'}]}],100)},
+formula:['Margin = profit ÷ selling price','Markup = profit ÷ cost','Price for a margin you want = cost ÷ (1 − margin)'],
+sec:[
+{h:'Working out your margin',ex:{t:'You buy for €60, sell for €100',s:[['Profit = €100 − €60 = €40','What you keep from each sale.'],['Margin = €40 ÷ €100','Compare it to the price the customer pays.'],['= 40%','Out of every €100 the customer pays, €40 is yours.']]}},
+{h:'Setting a price for the margin you want',x:'Your cost is €60 and you want a 40% margin. The price has to split into 40% profit and 60% cost. So your €60 cost is 60% of the price, which is 3 blocks of 20%.',fig:()=>stack([{l:'Price = 5 blocks of 20%',s:[...B(3,20,C.dim,'€20'),...B(2,20,C.good,'€20')]}],100),cap:'Grey = cost: 3 blocks = €60. Green = profit: 2 blocks = €40.',
+ex:{t:'Cost €60, you want 40% margin',s:[['€60 cost = 60% of the price = 3 blocks','100% − 40% margin = 60% cost.'],['One block (20%) = €60 ÷ 3 = €20',''],['Price = 5 blocks = €100','Check: €40 profit ÷ €100 = 40%.']]}},
+{h:'Markup → margin converter',x:'Picture a €100 cost each time.',tbl:[['Markup','Price','Margin'],['25%','€125','€25 / €125 = 20%'],['50%','€150','€50 / €150 = 33%'],['100%','€200','€100 / €200 = 50%']]}],
+trap:'Adding 40% to a €60 cost gives €84. That\'s only a 28.6% margin, not 40%.',
+deal:'If a supplier says "we only add 50%", they keep a third of everything you pay them.',
+quiz:[{q:'You buy for €30 and sell for €50. Margin?',o:['40%','67%','20%'],a:0,w:'Profit €20 ÷ price €50 = 40%. (67% would be the markup.)'},{q:'Cost €45, you want a 25% margin. Price?',o:['€56.25','€60','€70'],a:1,w:'€45 is 75% = 3 blocks of 25%. One block = €15. Price = 4 blocks = €60.'},{q:'A 50% markup equals what margin?',o:['50%','33%','25%'],a:1,w:'€100 cost → €150 price. €50 ÷ €150 = ⅓ = 33%.'}]},
+
+dis:{idea:'Think in terms of what\'s left to pay, not what\'s taken off.',
+hook:{t:'The club shop sale',x:'A shirt costs €100. In the sale it\'s 20% off: €80. Members get another 10% off the sale price: 10% of €80 = €8, so €72.\nTotal saved: €28. That\'s 28% off, not 30%, because the second discount came off €80, not €100.',fig:()=>stack([{l:'Full price',s:[{v:100,c:C.acc,t:'Shirt €100'}]},{l:'After 20% off',s:[{v:80,c:C.acc,t:'€80'},{v:20,c:C.dim,d:1,t:'−€20'}]},{l:'Then 10% off the €80',s:[{v:72,c:C.acc,t:'€72'},{v:8,c:C.gold,t:'−€8'},{v:20,c:C.dim,d:1,t:'−€20'}]}],100)},
+formula:['Price after discount = price × (1 − discount)','Original price = sale price ÷ (1 − discount)'],
+sec:[
+{h:'Think in what you pay',x:'20% off means you pay 80%. 25% off means you pay 75%.',ex:{t:'€240 with 25% off',s:[['25% off means you pay 75%',''],['25% of €240 = €60','Halve twice: 240 → 120 → 60.'],['€240 − €60 = €180','']]}},
+{h:'Finding the original price (the 80/20 trick)',x:'After 20% off you have 80%, which is 4 blocks. Add one more block to get back to 100%.',fig:()=>stack([{l:'Sale price €80 = 4 blocks of 20%',s:B(4,20,C.acc,'€20')},{l:'Original = 5 blocks',s:[...B(4,20,C.acc,'€20'),{v:20,c:C.gold,t:'+€20'}]}],100),
+ex:{t:'After 20% off it\'s €80. Original?',s:[['€80 = 4 blocks','80% ÷ 20% = 4.'],['One block = €20',''],['Original = 5 blocks = €100','Adding 20% of €80 (€96) would be wrong.']]}},
+{h:'What a discount does to your profit',x:'Price €100, cost €60, profit €40. Give 10% off and the price is €90, but your cost is still €60. Your profit drops to €30. The customer saved 10%, but you lost 25% of your profit.',fig:()=>stack([{l:'Full price',s:[{v:60,c:C.dim,t:'Cost €60'},{v:40,c:C.good,t:'Profit €40'}]},{l:'With 10% off',s:[{v:60,c:C.dim,t:'Cost €60'},{v:30,c:C.good,t:'Profit €30'},{v:10,c:C.acc,d:1,t:'−€10'}]}],100)}],
+trap:'Adding the % back doesn\'t undo a discount: €100 → 20% off → €80 → +20% → €96.',
+deal:'Never give a discount for nothing: "I can do 10% off if you pay upfront" or "if we drop one revision round".',
+quiz:[{q:'€360 with 25% off?',o:['€270','€290','€335'],a:0,w:'25% = 90 (halve twice). 360 − 90 = 270.'},{q:'After 20% off it costs €120. Original?',o:['€144','€150','€140'],a:1,w:'€120 = 4 blocks of €30. 5 blocks = €150.'},{q:'20% off, then another 20% off = ?',o:['40% off','36% off','38% off'],a:1,w:'You pay 80% of 80% = 64%, so 36% off.'}]},
+
+eq:{idea:'An investor buys a share of the company as it is after their money goes in.',
+hook:{t:'Buying into a football club',x:'A club is worth €450m. An investor puts €50m of fresh cash into the club. Now the club is worth €450m + €50m = €500m.\nThe investor\'s €50m is 50 out of 500, so they own 10% of the club.',fig:()=>pies([{v:450,c:C.acc,t:'Old owners'}],'Before: €450m',[{v:450,c:C.acc,t:'Old owners'},{v:50,c:C.gold,t:'New investor (10%)'}],'After: €500m')},
+formula:['Post-money = pre-money + investment','Investor % = investment ÷ post-money','Post-money = investment ÷ investor %'],
+sec:[
+{h:'Pre-money and post-money',x:'Pre-money: what the company is worth before the cash goes in. Post-money: what it\'s worth after. The investor\'s % is always their cash compared to the post-money.'},
+{h:'Working backwards from an offer',ex:{t:'Offer: €50k for 10%',s:[['10% = €50k','Their cash buys that slice.'],['1% = €5k','Divide by 10.'],['100% = €500k post-money','Multiply by 100.'],['Pre-money = €500k − €50k = €450k','What they say your business is worth today.']]}},
+{h:'Dilution: why your % shrinks',x:'You own 60%. A new investor gets 25%. Everyone who was already there (you included) now shares the other 75%. Your new share: 60% × 0.75 = 45%.',fig:()=>pies([{v:60,c:C.acc,t:'You'},{v:40,c:C.blue,t:'Other owners'}],'Before: you 60%',[{v:45,c:C.acc,t:'You'},{v:30,c:C.blue,t:'Other owners'},{v:25,c:C.gold,t:'New investor'}],'After: you 45%')},
+{h:'A smaller slice of a bigger pie',x:'60% of a €400k company = €240k. 45% of a €600k company = €270k. Your % went down, but your stake is worth more.'}],
 trap:'€100k at a €400k pre-money is 20%, not 25%. Divide by the post-money (€500k), not the pre-money.',
-deal:'Negotiate the pre-money valuation, not just the percentage. That number is what your work so far is worth.'},
-be:{idea:'Each sale chips in a little toward your fixed costs. You break even when those chips cover the monthly bill.',formula:['Contribution per unit = price − variable cost','Break-even units = fixed costs ÷ contribution'],
-ex:{t:'Fixed costs €3,000/month, price €60, unit cost €35',s:['Contribution = €60 − €35 = €25 per unit','€3,000 ÷ €25 = 120 units','Unit 121 is your first profit']},
-fast:['÷ 25 = × 4 then ÷ 100. ÷ 50 = × 2 then ÷ 100. ÷ 20 = ÷ 2 then ÷ 10.'],
+deal:'Negotiate the pre-money valuation, not just the %. "€50k for 10% values us at €450k. We think we\'re worth more."',
+quiz:[{q:'€100k at a €400k pre-money valuation. Investor %?',o:['25%','20%','10%'],a:1,w:'Post-money = €500k. 100 ÷ 500 = 20%.'},{q:'€30k for 15%. Post-money valuation?',o:['€200k','€170k','€450k'],a:0,w:'15% = €30k → 1% = €2k → 100% = €200k.'},{q:'You own 50%. A new round sells 20%. Your stake after?',o:['30%','40%','45%'],a:1,w:'You keep 80% of your 50%: 50 × 0.8 = 40%.'}]},
+
+be:{idea:'Each sale chips in a little towards your fixed costs. You break even when those chips cover the bill.',
+hook:{t:'Paying for the 5-a-side pitch',x:'Your 5-a-side league rents a pitch for €600 a season. That\'s fixed: you pay it whether 5 or 50 players join.\nEach player pays €40 and their kit costs you €15, so each player chips in €25 towards the pitch. €600 ÷ €25 = 24 players to pay it off. Player 25 is profit.',fig:()=>beChart(600,25,36)},
+formula:['Contribution per sale = price − cost per unit','Break-even = fixed costs ÷ contribution'],
+sec:[
+{h:'Where each player\'s €40 goes',x:'Fixed costs (rent, software, insurance) don\'t change with sales. Variable costs (kit, materials, delivery) come with every sale.',fig:()=>stack([{l:'One player pays €40',s:[{v:15,c:C.dim,t:'Kit €15'},{v:25,c:C.good,t:'Towards the pitch €25'}]}],40)},
+{h:'Step by step',ex:{t:'Fixed costs €3,000/month, price €60, unit cost €35',s:[['Contribution = €60 − €35 = €25','What one sale adds after paying for the unit itself.'],['€3,000 ÷ €25','How many €25 pieces fill the €3,000 bill?'],['÷ 25 = × 4, then ÷ 100: 3,000 × 4 = 12,000 → 120 units','Unit 121 is your first profit.']]}}],
 trap:'Use the contribution, not the price. €3,000 ÷ €60 = 50 units would leave you €1,750 short.',
-deal:'Know your floor before a call: below your variable cost, every sale loses money.'},
-rate:{idea:'Your rate is your income target split over the time you can actually bill. Not over all the time you work.',formula:['Day rate = monthly target ÷ billable days','Effective hourly = fee ÷ all hours spent'],
-ex:{t:'€3,000/month target, 15 billable days',s:['Split ÷ 15 into ÷ 3 then ÷ 5','€3,000 ÷ 3 = €1,000','€1,000 ÷ 5 = €200 a day']},
-fast:['A month is about 4.33 weeks.','€15/hr × 20 hrs/week ≈ €1,300/month.','÷ 16 = halve four times.'],
-trap:'Billable days are not working days. Admin, outreach and revisions take time you can\'t bill.',
-deal:'Quote per project, but check the hourly in your head. €600 for a job that really takes 20 hours is €30/hr.'},
-roi:{idea:'ROI is what you got back on top of what you put in, as a % of what you put in.',formula:['ROI = (return − cost) ÷ cost','Payback months = investment ÷ monthly profit'],
-ex:{t:'€2,000 on ads brings in €2,600',s:['Gain = €2,600 − €2,000 = €600','€600 ÷ €2,000 = 0.30','ROI = 30%']},
-fast:['Doubling your money = 100% ROI.','€6,000 that earns €500/month profit pays back in 12 months.'],
+deal:'Know your floor before a call. Below your cost per unit, every sale loses money.',
+quiz:[{q:'Fixed €2,000. Price €50, unit cost €30. Break-even?',o:['40','100','67'],a:1,w:'Each sale adds €20. 2,000 ÷ 20 = 100.'},{q:'Fixed €900, contribution €45. Units needed?',o:['20','18','25'],a:0,w:'45 × 20 = 900.'},{q:'Which one is a fixed cost?',o:['Printing per flyer','Software subscription','Payment fee per sale'],a:1,w:'You pay it no matter how much you sell.'}]},
+
+rate:{idea:'Your rate is your income target divided by the time you can actually bill, not all the time you work.',
+hook:{t:'A freelance coach\'s session fee',x:'A coach wants to earn €3,000 a month. He can run 15 paid sessions; the other weekdays go to planning, travel and finding clients.\n€3,000 ÷ 15 = €200 per session. If he priced as if all 20 weekdays were paid, he\'d charge €150 and end up €750 short.',fig:()=>cal()},
+formula:['Day rate = monthly target ÷ billable days','Real hourly rate = fee ÷ all hours spent'],
+sec:[
+{h:'Day rate step by step',ex:{t:'€3,000 target, 15 billable days',s:[['€3,000 ÷ 15','Spread the target over the days you can bill.'],['÷ 3 first: €1,000','÷ 15 is awkward, so split it: 3 × 5 = 15.'],['Then ÷ 5: €200 a day','÷ 5 = double, then ÷ 10.']]}},
+{h:'Check your real hourly rate',x:'A €600 project sounds good. Add up every hour: calls 2h, design 12h, revisions 6h = 20 hours. €600 ÷ 20 = €30 an hour.',fig:()=>stack([{l:'All 20 hours of a €600 project',s:[{v:2,c:C.blue,t:'Calls'},{v:12,c:C.acc,t:'Design 12h'},{v:6,c:C.gold,t:'Revisions 6h'}]}],20)},
+{h:'Weeks and months',tbl:[['Rule of thumb','Value'],['Weeks in a month','≈ 4.33'],['€15/hr × 20 h/week','≈ €1,300/month'],['Working days in a year','≈ 220']]}],
+trap:'Billable days are not working days. Admin, outreach and revisions take time nobody pays you for.',
+deal:'Quote per project, but check the hourly in your head first. €600 for 20 real hours is €30/hr.',
+quiz:[{q:'Target €2,400/month, 12 billable days. Day rate?',o:['€180','€200','€240'],a:1,w:'÷ 3 = 800, then ÷ 4 = 200.'},{q:'€900 project, 30 hours. Hourly rate?',o:['€25','€30','€35'],a:1,w:'900 ÷ 30 = 30.'},{q:'€20/hr × 15 h/week, over 4 weeks?',o:['€1,200','€1,300','€1,500'],a:0,w:'€300 a week × 4 = €1,200.'}]},
+
+roi:{idea:'ROI is what you got back on top of what you put in, as a % of what you put in.',
+hook:{t:'Selling an academy player',x:'A club spends €2m developing a youth player and sells him for €2.6m. They got their €2m back, plus €0.6m extra.\nROI = €0.6m ÷ €2m = 30%.',fig:()=>stack([{l:'Spent',s:[{v:2,c:C.acc,t:'Spent €2m'}]},{l:'Got back',s:[{v:2,c:C.dim,t:'Money back €2m'},{v:.6,c:C.good,t:'+€0.6m'}]}],2.6)},
+formula:['ROI = (money back − cost) ÷ cost','Payback months = investment ÷ monthly profit'],
+sec:[
+{h:'Step by step',ex:{t:'€2,000 on ads brings in €2,600',s:[['Gain = €2,600 − €2,000 = €600','Only the extra counts, not the money you got back.'],['€600 ÷ €2,000 = 0.30','Compare the gain to what you put in.'],['ROI = 30%','Every €100 spent earned €30 extra.']]}},
+{h:'Payback: how long until you\'re even',x:'A €6,000 printer makes €500 profit a month. Every month adds one block. After 12 blocks you\'ve earned the €6,000 back.',fig:()=>stack([{l:'Investment',s:[{v:6000,c:C.acc,t:'€6,000'}]},{l:'Profit, €500 a month',s:B(12,500,C.good,'').map((x,i)=>({...x,c:i%2?C.good:'#3a9c5c'}))}],6000),cap:'12 blocks of €500 = €6,000 → paid back in 12 months.'}],
 trap:'ROI uses profit, not revenue. If those €2,600 in sales cost €1,000 to deliver, your real ROI is −20%.',
-deal:'"This €1,200 brand package pays for itself if it brings in two extra €600 clients."'},
-gr:{idea:'Growth compounds, and losses hurt more than they look.',formula:['Years to double ≈ 72 ÷ yearly %','Gain needed to recover = loss ÷ (100 − loss)'],
-ex:{t:'Your account drops 20%',s:['You have 80% left','To recover: 20 ÷ 80 = 0.25','You need +25% just to get back to even']},
-fast:['+10% twice = × 1.21, the same number as VAT.','At 6% a year your money doubles in about 12 years.'],
-trap:'−50% needs +100% to recover. Cutting losses early matters more than catching big wins.',
-deal:'"At 8% a year, this money doubles in about 9 years."'}
+deal:'"This €1,200 brand package pays for itself with two extra €600 clients."',
+quiz:[{q:'Spend €500, get €800 back. ROI?',o:['60%','160%','30%'],a:0,w:'Gain €300 ÷ €500 = 60%.'},{q:'€4,000 machine, €250/month profit. Payback?',o:['12 months','16 months','20 months'],a:1,w:'4,000 ÷ 250 = 16.'},{q:'Spend €1,000, get €1,000 back. ROI?',o:['100%','0%','10%'],a:1,w:'No gain, so 0%.'}]},
+
+gr:{idea:'Growth compounds, and losses hurt more than they look.',
+hook:{t:'Growing a fanbase',x:'A club has 1,000 fans and grows 10% a season. Season 1: +100 → 1,100. Season 2: 10% of 1,100 = +110 → 1,210.\nThe extra 10 fans in season 2 are growth on the growth. That\'s compounding.',fig:()=>stack([{l:'Start',s:[{v:1000,c:C.acc,t:'1,000'}]},{l:'Season 1: +10%',s:[{v:1000,c:C.acc,t:'1,000'},{v:100,c:C.good,t:'+100'}]},{l:'Season 2: +10% of 1,100 = +110',s:[{v:1000,c:C.acc,t:'1,000'},{v:100,c:C.good,t:'+100'},{v:110,c:C.gold,t:'+110'}]}],1210),cap:'Green = season 1 growth (+100). Gold = season 2 growth (+110): 10% of the original 1,000, plus 10% of the 100 new fans.'},
+formula:['Years to double ≈ 72 ÷ yearly %','Gain needed to recover = loss ÷ (100 − loss)'],
+sec:[
+{h:'Rule of 72',x:'To guess how long it takes to double: 72 ÷ the yearly %.',tbl:[['Growth per year','Doubles in about'],['3%','24 years'],['6%','12 years'],['8%','9 years'],['12%','6 years']]},
+{h:'Why losses hurt more',x:'After relegation, the club drops from 1,000 to 800 fans (−20%). To get back to 1,000 they need +200. But 200 is a quarter of 800, so they need +25%.',fig:()=>stack([{l:'Before',s:[{v:1000,c:C.acc,t:'1,000 fans'}]},{l:'After −20%',s:[{v:800,c:C.acc,t:'800'},{v:200,c:C.dim,d:1,t:'lost 200'}]},{l:'To recover: +200 on 800',s:[...B(4,200,C.acc,'200'),{v:200,c:C.gold,t:'+200'}]}],1000),cap:'800 is 4 blocks of 200. One more block is +¼ = +25%.'},
+{h:'Loss → gain needed',tbl:[['If you lose','You need'],['10%','+11%'],['20%','+25%'],['25%','+33%'],['50%','+100%']]}],
+trap:'−50% needs +100% to recover. Cutting losses early matters more than chasing big wins.',
+deal:'"At 8% a year, this money doubles in about 9 years."',
+quiz:[{q:'At 6% a year, money doubles in about?',o:['6 years','12 years','16 years'],a:1,w:'72 ÷ 6 = 12.'},{q:'€2,000 grows 10% a year for 2 years?',o:['€2,400','€2,420','€2,200'],a:1,w:'€2,200, then €2,200 + €220 = €2,420.'},{q:'Your account drops 50%. What gain gets you back?',o:['50%','75%','100%'],a:2,w:'€100 → €50. Back to €100 is +€50 on €50 = 100%.'}]}
 };
 
 /* ---------- state ---------- */
 const ALL=T.map(t=>t.id),N=10;
 let S={};try{S=JSON.parse(localStorage.getItem('hm1')||'{}')||{}}catch(_){S={}}
-const init=()=>{S.t=S.t||{};S.ds=S.ds||0;S.bds=S.bds||0;S.hist=S.hist||[];S.xp=S.xp||0;S.r=S.r||{};S.b=S.b||{};S.bc=S.bc||0};init();
+const init=()=>{S.t=S.t||{};S.ds=S.ds||0;S.bds=S.bds||0;S.hist=S.hist||[];S.xp=S.xp||0;S.r=S.r||{};S.b=S.b||{};S.bc=S.bc||0;S.qz=S.qz||{}};init();
 const save=()=>{try{localStorage.setItem('hm1',JSON.stringify(S))}catch(_){}};
 let sel=new Set(ALL),cur=null,start=0,done=false,streak=0,tick=null,inp='',mode='session',res=[],resetArm=false,sxp=0,lv0=null;
 
@@ -458,20 +591,29 @@ $('#badges').innerHTML=BD.map(b=>`<div class="bd ${S.b[b[0]]?'':'off'}"><div cla
 const h=S.hist.slice(-14);
 $('#hist').innerHTML=h.length?h.map(x=>`<div><i style="height:${Math.max(3,x.sc*8.5)}%"></i><span>${x.sc}</span></div>`).join(''):'<p class="note">Finish a session to see your history.</p>'};
 
-const drawLearn=()=>{$('#tlist').innerHTML=T.map(t=>`<button class="tcard" type="button" data-l="${t.id}"><b>${t.name}</b><span class="st">${starStr(stars(t.id))}</span><span>${esc(L[t.id].idea)}</span></button>`).join('')};
-const lesson=id=>{const t=T.find(x=>x.id===id),l=L[id];
-$('#lesson').innerHTML=`<button class="back" type="button" id="lback">← All topics</button>
-<h1>${esc(t.name)}</h1><p class="idea">${esc(l.idea)}</p>
-<h3>The formula</h3><div class="formula">${l.formula.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
-<h3>Worked example</h3><div class="ex"><p>${esc(l.ex.t)}</p><ol class="steps">${ol(l.ex.s)}</ol></div>
-<h3>Faster in your head</h3><ul class="list">${l.fast.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h3>Watch out</h3><p class="trap">${esc(l.trap)}</p>
-<h3>Use it in a deal</h3><p class="deal">${esc(l.deal)}</p>
-<button class="primary" type="button" id="lgo" style="margin-top:22px">Practice ${esc(t.name)} (10 questions)</button>`;
-$('#llist').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0;
-$('#lback').addEventListener('click',()=>{$('#lesson').hidden=true;$('#llist').hidden=false});
-$('#lgo').addEventListener('click',()=>{sel=new Set([id]);drawChips();tab('train');begin('session')})};
-
+const stepsH=a=>`<ol class="steps">${a.map(x=>`<li><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</li>`).join('')}</ol>`;
+const paras=x=>x.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
+const tblH=t=>`<div class="tbl" style="--n:${t[0].length}">${t.map((r,i)=>`<div class="${i?'':'th'}">${r.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`;
+const nameOf=id=>NAMES[id]||T.find(t=>t.id===id).name;
+const drawLearn=()=>{$('#tlist').innerHTML=ORDER.map(id=>`<button class="tcard ${id==='tools'?'start':''}" type="button" data-l="${id}"><b>${id==='tools'?'Start here: ':''}${esc(nameOf(id))}</b><span class="st">${id==='tools'?'':starStr(stars(id))}</span><span>${esc(L[id].idea)}</span></button>`).join('')};
+const lesson=id=>{const l=L[id],nm=nameOf(id),inT=ALL.includes(id);
+let h=`<button class="back" type="button" id="lback">← All topics</button><h1>${esc(nm)}</h1><p class="idea">${esc(l.idea)}</p>`;
+h+=`<div class="card hook"><p class="kick">Picture it</p><h2>${esc(l.hook.t)}</h2>${paras(l.hook.x)}<div class="fig">${l.hook.fig()}</div>${l.hook.cap?`<p class="cap">${esc(l.hook.cap)}</p>`:''}</div>`;
+if(l.formula)h+=`<div class="card"><p class="kick">The formula</p><div class="formula">${l.formula.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`;
+for(const s of l.sec){h+=`<div class="card"><h2>${esc(s.h)}</h2>${s.x?paras(s.x):''}${s.fig?`<div class="fig">${s.fig()}</div>`:''}${s.cap?`<p class="cap">${esc(s.cap)}</p>`:''}${s.tbl?tblH(s.tbl):''}${s.ex?`<div class="ex"><p class="kick">Worked example</p><p class="ext">${esc(s.ex.t)}</p>${stepsH(s.ex.s)}</div>`:''}${s.list?`<ul class="list">${s.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}
+h+=`<div class="card warn"><p class="kick">Watch out</p><p>${esc(l.trap)}</p></div><div class="card deal"><p class="kick">Use it in a deal</p><p>${esc(l.deal)}</p></div>`;
+h+=`<div class="card"><h2>Quick check</h2><p class="cap">+5 XP for each one you get right the first time.</p>${l.quiz.map((q,i)=>`<div class="qz" data-i="${i}"><p class="qq">${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}<p class="qw" hidden></p></div>`).join('')}</div>`;
+if(inT)h+=`<button class="primary" type="button" id="lgo">Practice ${esc(nm)} (10 questions)</button>`;
+else h+=`<button class="primary" type="button" id="lnext">Next: Percentages →</button>`;
+const el=$('#lesson');el.innerHTML=h;$('#llist').hidden=true;el.hidden=false;el.scrollTop=0;
+$('#lback').addEventListener('click',()=>{el.hidden=true;$('#llist').hidden=false;drawLearn()});
+if(inT)$('#lgo').addEventListener('click',()=>{sel=new Set([id]);drawChips();tab('train');begin('session')});
+else $('#lnext').addEventListener('click',()=>lesson('pct'));
+for(const box of el.querySelectorAll('.qz'))box.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||box.dataset.done)return;
+const q=l.quiz[+box.dataset.i],j=+b.dataset.j,ok=j===q.a;box.dataset.done=1;
+box.querySelectorAll('button').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+const key=id+'-'+box.dataset.i;let msg=ok?'Correct. ':'Not quite. ';if(ok&&!S.qz[key]){S.qz[key]=1;S.xp+=5;save();msg+='+5 XP. '}
+const w=box.querySelector('.qw');w.hidden=false;w.textContent=msg+q.w;buzz(ok?15:[30,40,30])})};
 const tab=t=>{for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const s of ['train','learn','stats'])$('#s-'+s).hidden=s!==t;
 if(t==='stats')drawStats();if(t==='learn')drawLearn();if(t==='train'&&!$('#home').hidden)drawHome()};
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>tab(b.dataset.t));
