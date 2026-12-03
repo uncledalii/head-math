@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#171513;--panel:#221f1c;--panel2:#2d2925;--ink:#efe9e1;--mute:#a39b91;--line:#3a352f;--acc:#ee5b40;--good:#4cc274;--near:#e0b040;--tab:calc(64px + env(safe-area-inset-bottom))}
+:root{color-scheme:dark;--bg:#171513;--panel:#221f1c;--panel2:#2d2925;--ink:#efe9e1;--soft:#d8d0c6;--mute:#a39b91;--line:#3a352f;--acc:#ee5b40;--good:#4cc274;--near:#e0b040;--gold:#f0c24b;--tab:calc(64px + env(safe-area-inset-bottom))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -24,15 +24,15 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #app{position:fixed;left:0;right:0;top:0;bottom:var(--tab);padding-top:env(safe-area-inset-top)}
 .screen{height:100%;max-width:560px;margin:0 auto}
-.scroll,.home{height:100%;overflow-y:auto;padding:24px 16px 32px}
-h1{font-size:40px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
-h2{font-size:20px;margin:28px 0 8px}
-.sub{color:var(--mute);margin:6px 0 22px}
-.lbl{color:var(--mute);font-size:14px;margin:22px 0 8px}
+.scroll{height:100%;overflow-y:auto;padding:22px 16px 32px}
+h1{font-size:36px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:19px;margin:26px 0 8px}
+h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-transform:none}
+.sub{color:var(--mute);margin:6px 0 18px}
 .note{color:var(--mute);font-size:14px;margin:0 0 10px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .tiles div{background:var(--panel);border-radius:14px;padding:14px 16px}
-.tiles b{display:block;font-size:28px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles b{display:block;font-size:26px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
 .tiles span{font-size:13px;color:var(--mute)}
 .primary,.ghost{display:block;width:100%;height:56px;border-radius:14px;font-size:17px;font-weight:700;margin-top:10px}
 .primary{background:var(--acc);border:0;color:#fff}
@@ -40,6 +40,14 @@ h2{font-size:20px;margin:28px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:14px;font-weight:500;padding:0 14px;height:40px;border-radius:20px;border:1px solid var(--line);background:transparent}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* level card */
+.lvl{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:12px}
+.lvtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lvtop span{color:var(--mute);font-size:14px}.lvtop b{font-size:22px;font-weight:800}
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:5px;transition:width .5s}
+.xpt{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+/* play */
 .play{height:100%;display:flex;flex-direction:column;padding:8px 14px 12px}
 .top{display:flex;align-items:center;gap:10px;height:44px;flex:none}
 .x{width:40px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;margin-left:-8px}
@@ -48,66 +56,96 @@ h2{font-size:20px;margin:28px 0 8px}
 .prog i.ok{background:var(--good)}.prog i.no{background:var(--acc)}.prog i.cur{background:var(--ink)}
 .prog span{color:var(--mute);font-size:14px}
 #time{width:3em;text-align:right;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
-.mid{flex:1;overflow-y:auto;padding:6px 0}
-.topic{color:var(--mute);font-size:14px;margin:4px 0}
-#q{font-size:clamp(20px,5.4vw,26px);line-height:1.25;font-weight:700;margin:0 0 14px;text-wrap:balance}
-.disp{display:flex;align-items:baseline;gap:8px;border-bottom:3px solid var(--acc);padding:2px 0}
+.mid{flex:1;overflow-y:auto;padding:4px 0 8px}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:4px 0}
+#combo{color:var(--gold);font-weight:700}
+#q{font-size:clamp(20px,5.4vw,25px);line-height:1.25;font-weight:700;margin:0 0 12px;text-wrap:balance}
+.disp{position:relative;display:flex;align-items:baseline;gap:8px;border-bottom:3px solid var(--acc);padding:2px 0}
 #ansv{flex:1;font-size:clamp(32px,9vw,42px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ansv.ph{color:var(--line)}
 #unit{color:var(--mute);font-weight:700;font-size:18px;white-space:nowrap}
+#pop{position:absolute;right:0;top:-6px;color:var(--gold);font-weight:800;font-size:20px;opacity:0;pointer-events:none}
+#pop.go{animation:pop 1.1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 .skip{background:none;border:0;color:var(--mute);font-size:14px;padding:8px 0;min-height:40px}
-.fb{margin-top:10px;padding:12px 14px;border-radius:12px;border-left:5px solid var(--acc);background:rgba(238,91,64,.1);font-size:15px}
+.fb{margin-top:12px;padding:14px;border-radius:14px;border-left:5px solid var(--acc);background:rgba(238,91,64,.1)}
 .fb.good{border-color:var(--good);background:rgba(76,194,116,.1)}
 .fb.near{border-color:var(--near);background:rgba(224,176,64,.12)}
-#verdict{font-weight:700;margin:0 0 4px;font-size:16px}#tip{margin:0;color:#d8d0c6}
+#verdict{font-weight:800;margin:0;font-size:17px}
+#xpline{margin:2px 0 0;color:var(--gold);font-weight:700;font-size:14px}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;color:var(--soft);font-size:15px;line-height:1.4}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:12px;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;display:grid;place-items:center}
+.trap{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:14px;color:var(--soft)}
+.trap b{color:var(--near)}
 .pad{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:8px}
 .pad button{height:clamp(48px,8dvh,64px);border:0;border-radius:14px;background:var(--panel);font-size:26px;font-weight:600;transition:transform .06s}
 .pad button:active{background:var(--panel2);transform:scale(.96)}
 .pad .fn{background:var(--panel2);font-size:20px;color:var(--mute)}
 .pad .go{grid-row:span 2;height:auto;background:var(--acc);color:#fff;font-size:19px;font-weight:800}
 .pad .go:active{background:var(--acc)}
-#sslow{font-size:20px;white-space:normal;line-height:1.2;padding-top:6px}
-.big{font-size:64px!important;margin-top:4px!important}
-.miss{background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-.miss p{margin:0 0 4px;font-weight:600}.miss b{color:var(--acc)}.miss small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.pad.done button:not(.go){display:none}
+.pad.done .go{grid-column:1/-1;grid-row:auto;height:58px}
+/* summary */
+.big{font-size:64px!important}
+.banner{background:linear-gradient(90deg,rgba(238,91,64,.25),rgba(240,194,75,.25));border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:700}
+.miss{background:var(--panel);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.miss p{margin:0 0 2px;font-weight:600}.miss>b{color:var(--acc)}
+.miss .steps li{font-size:14px}
+/* stats */
 #hist{display:flex;align-items:flex-end;gap:6px;height:120px;background:var(--panel);border-radius:14px;padding:12px}
 #hist div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 #hist i{width:100%;max-width:24px;background:var(--acc);border-radius:4px 4px 0 0}
 #hist span{font-size:12px;color:var(--mute)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 5em 3em 3em;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row b,.row small{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.row small{color:var(--mute);font-size:13px}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 3em;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.st{color:var(--gold);letter-spacing:2px;font-size:15px;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bd{background:var(--panel);border-radius:12px;padding:12px 10px;text-align:center}
+.bd b{display:block;font-size:14px}.bd span{display:block;font-size:12px;color:var(--mute);line-height:1.3;margin-top:2px}
+.bd .ic{width:36px;height:36px;margin:0 auto 6px;border-radius:18px;background:var(--gold);color:#171513;display:grid;place-items:center;font-weight:800}
+.bd.off{opacity:.4}.bd.off .ic{background:var(--line);color:var(--mute)}
 #msg{color:var(--mute);font-size:14px;min-height:1.2em;margin:8px 0 0}
-details{background:var(--panel);border-radius:12px;margin-bottom:8px;padding:0 16px}
-summary{font-weight:700;padding:13px 0;min-height:44px;cursor:pointer}
-details ul{margin:0 0 14px;padding-left:18px;-webkit-user-select:text;user-select:text}details li{margin-bottom:6px}
+/* learn */
+.tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:0;border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.tcard b{font-size:17px}.tcard span:not(.st){grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.35}
+.back{background:none;border:0;color:var(--mute);font-size:15px;padding:6px 0;min-height:44px;margin:-10px 0 4px}
+.idea{font-size:18px;line-height:1.45;margin:10px 0 0;color:var(--soft)}
+.formula{background:var(--panel);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0}
+.formula p{margin:4px 0;font-weight:700;font-size:16px}
+.ex{background:var(--panel);border-radius:14px;padding:14px}
+.ex>p{margin:0;font-weight:700}
+.ex .steps li::before{background:var(--acc);color:#fff}
+.list{margin:0;padding-left:18px;color:var(--soft)}.list li{margin-bottom:8px}
+.deal{background:rgba(240,194,75,.1);border-radius:12px;padding:12px 14px;margin:0;color:var(--soft)}
 .tabs{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--bg);border-top:1px solid var(--line)}
 .tabs button{flex:1;border:0;background:none;color:var(--mute);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs svg{width:24px;height:24px}
 .tabs button.on{color:var(--ink)}.tabs button.on svg{stroke:var(--acc)}
-@media(prefers-reduced-motion:reduce){.pad button{transition:none}}
+@media(prefers-reduced-motion:reduce){.pad button,.xpbar i{transition:none}#pop.go{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <div id="app">
 <section class="screen" id="s-train">
-  <div class="home" id="home">
+  <div class="scroll" id="home">
     <h1>Head math</h1>
     <p class="sub">Business figures in your head, in under 10 seconds.</p>
+    <div class="lvl"><div class="lvtop"><span id="lvn">Level 1</span><b id="lvt">Intern</b></div><div class="xpbar"><i id="xpi" style="width:0"></i></div><span class="xpt" id="xpt"></span></div>
     <div class="tiles"><div><b id="dstreak">0</b><span>day streak</span></div><div><b id="todayst">Not yet</b><span>today's 10</span></div></div>
     <button class="primary" id="start" type="button">Start today's 10</button>
     <button class="ghost" id="free" type="button">Free practice</button>
-    <p class="lbl">Topics in your sessions</p>
+    <h3>Topics in your sessions</h3>
     <div class="chips" id="chips"></div>
   </div>
   <div class="play" id="play" hidden>
     <div class="top"><button class="x" id="quit" type="button" aria-label="End session">✕</button><div class="prog" id="prog"></div><span id="time">0s</span></div>
-    <div class="mid">
-      <p class="topic" id="topic"></p>
+    <div class="mid" id="mid">
+      <div class="meta"><span id="topic"></span><span id="combo"></span></div>
       <p id="q"></p>
-      <div class="disp"><span id="ansv" class="ph">0</span><span id="unit"></span></div>
+      <div class="disp"><span id="ansv" class="ph">0</span><span id="unit"></span><span id="pop"></span></div>
       <button class="skip" id="skip" type="button">Skip</button>
-      <div class="fb" id="fb" hidden><p id="verdict"></p><p id="tip"></p></div>
+      <div class="fb" id="fb" hidden><p id="verdict"></p><p id="xpline"></p><ol class="steps" id="steps"></ol><p class="trap" id="trap" hidden></p></div>
     </div>
     <div class="pad" id="pad">
       <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="fn" data-k="del" aria-label="Delete">⌫</button>
@@ -116,78 +154,55 @@ details ul{margin:0 0 14px;padding-left:18px;-webkit-user-select:text;user-selec
       <button class="fn" data-k=".">.</button><button data-k="0">0</button><button class="fn" data-k="c" aria-label="Clear">C</button>
     </div>
   </div>
-  <div class="home" id="sum" hidden>
-    <p class="lbl">Session done</p>
+  <div class="scroll" id="sum" hidden>
+    <h3>Session done</h3>
     <h1 class="big" id="score"></h1>
     <p class="sub" id="sline"></p>
-    <div class="tiles"><div><b id="savg"></b><span>average time</span></div><div><b id="sslow"></b><span>slowest topic</span></div></div>
+    <div id="sban"></div>
+    <div class="lvl"><div class="lvtop"><span id="sxp"></span><b id="slv"></b></div><div class="xpbar"><i id="sxpi" style="width:0"></i></div><span class="xpt" id="sxpt"></span></div>
+    <div class="tiles"><div><b id="savg"></b><span>average time</span></div><div><b id="sslow" style="font-size:19px;padding-top:5px"></b><span>slowest topic</span></div></div>
     <div id="missed"></div>
     <button class="primary" id="again" type="button">Another 10</button>
     <button class="ghost" id="done" type="button">Done</button>
   </div>
 </section>
 
-<section class="screen scroll" id="s-stats" hidden>
-  <h1>Stats</h1>
-  <p class="sub">Accuracy is what counts. Speed comes after.</p>
-  <div class="tiles">
-    <div><b id="t-ds">0</b><span>day streak</span></div><div><b id="t-bds">0</b><span>best day streak</span></div>
-    <div><b id="t-ses">0</b><span>sessions</span></div><div><b id="t-acc">–</b><span>accuracy</span></div>
+<section class="screen" id="s-learn" hidden>
+  <div class="scroll" id="llist">
+    <h1>Learn</h1>
+    <p class="sub">Each topic: the idea, the formula, a worked example, the trap, and how to use it in a deal.</p>
+    <div id="tlist"></div>
   </div>
-  <h2>Last 14 sessions</h2>
-  <div id="hist"></div>
-  <h2>By topic</h2>
-  <p class="note">Accuracy and average time. Within 1% counts as correct.</p>
-  <div id="rows"></div>
-  <button class="primary" id="weak" type="button">Drill my weakest topic</button>
-  <button class="ghost" id="reset" type="button">Reset stats</button>
-  <p id="msg"></p>
+  <div class="scroll" id="lesson" hidden></div>
 </section>
 
-<section class="screen scroll" id="s-tips" hidden>
-  <h1>Shortcuts</h1>
-  <p class="sub">Learn these, then drill until they're automatic.</p>
-  <details><summary>Percentages</summary><ul>
-    <li>10% = move the decimal one place. Build everything else from it: 5% = half of 10%, 15% = 10% + 5%, 30% = 3 × 10%.</li>
-    <li>25% = ÷4, 12.5% = ÷8, 20% = ÷5, 50% = ÷2.</li>
-    <li>x% of y = y% of x. 8% of 50 = 50% of 8 = 4.</li></ul></details>
-  <details><summary>VAT 21% (NL)</summary><ul>
-    <li>Excl. → incl.: add 20%, then add 1%. €500 → 500 + 100 + 5 = €605.</li>
-    <li>Incl. → excl.: ÷1.21. The VAT inside an incl. price is about 17.4% of it.</li>
-    <li>Always ask: "Is that incl. or excl. VAT?" before agreeing to any number.</li></ul></details>
-  <details><summary>Margin & markup</summary><ul>
-    <li>Margin = profit ÷ price. Markup = profit ÷ cost.</li>
-    <li>Price for a target margin = cost ÷ (1 − margin). 40% margin on €30 cost → 30 ÷ 0.6 = €50.</li>
-    <li>Markup 25/50/100% = margin 20/33/50%.</li></ul></details>
-  <details><summary>Discounts</summary><ul>
-    <li>Pay what's left: 30% off = × 0.7.</li>
-    <li>Stacked discounts multiply: 20% then 10% = 0.8 × 0.9 = 0.72, so 28% off, not 30%.</li>
-    <li>A 20% discount on a 40% margin wipes out half your profit. Trade discounts for something (upfront payment, bigger scope).</li></ul></details>
-  <details><summary>Equity & valuation</summary><ul>
-    <li>Post-money = pre-money + investment. Investor % = investment ÷ post-money.</li>
-    <li>"€50k for 10%" means €500k post, €450k pre.</li>
-    <li>Dilution: your new % = old % × (1 − % sold). 60% after selling 25% → 45%.</li></ul></details>
-  <details><summary>Break-even</summary><ul>
-    <li>Contribution per unit = price − variable cost.</li>
-    <li>Break-even units = fixed costs ÷ contribution.</li></ul></details>
-  <details><summary>Rates & income</summary><ul>
-    <li>Day rate = monthly target ÷ billable days (count only days you can actually bill).</li>
-    <li>Effective hourly = fee ÷ all hours, including calls and revisions.</li>
-    <li>A month is ~4.33 weeks; a year has ~52.</li></ul></details>
-  <details><summary>ROI & payback</summary><ul>
-    <li>ROI = (return − cost) ÷ cost.</li>
-    <li>Payback = investment ÷ monthly profit.</li></ul></details>
-  <details><summary>Growth & trading</summary><ul>
-    <li>Rule of 72: years to double = 72 ÷ yearly %.</li>
-    <li>Growth compounds: +10% twice = × 1.21, not × 1.20.</li>
-    <li>Recovering a loss: −20% needs +25%, −50% needs +100%.</li></ul></details>
+<section class="screen" id="s-stats" hidden>
+  <div class="scroll">
+    <h1>Progress</h1>
+    <p class="sub">Accuracy first. Speed comes after.</p>
+    <div class="lvl"><div class="lvtop"><span id="plvn"></span><b id="plvt"></b></div><div class="xpbar"><i id="pxpi" style="width:0"></i></div><span class="xpt" id="pxpt"></span></div>
+    <div class="tiles">
+      <div><b id="t-ds">0</b><span>day streak</span></div><div><b id="t-bc">0</b><span>best combo</span></div>
+      <div><b id="t-ses">0</b><span>sessions</span></div><div><b id="t-acc">–</b><span>accuracy</span></div>
+    </div>
+    <h2>Topic mastery</h2>
+    <p class="note">Stars come from your last 20 answers per topic. ★ 60%+ accuracy. ★★ 80%+ under 15s. ★★★ 90%+ under 8s.</p>
+    <div id="rows"></div>
+    <button class="primary" id="weak" type="button">Drill my weakest topic</button>
+    <h2>Badges</h2>
+    <div class="badges" id="badges"></div>
+    <h2>Last 14 sessions</h2>
+    <div id="hist"></div>
+    <button class="ghost" id="reset" type="button" style="margin-top:22px">Reset all progress</button>
+    <p id="msg"></p>
+  </div>
 </section>
 </div>
 
 <nav class="tabs">
   <button class="on" data-t="train" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Train</button>
-  <button data-t="stats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>Stats</button>
-  <button data-t="tips" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></svg>Shortcuts</button>
+  <button data-t="learn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</button>
+  <button data-t="stats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>Progress</button>
 </nav>
 
 <script>
@@ -196,101 +211,197 @@ const $=s=>document.querySelector(s);
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const P=a=>a[Math.floor(Math.random()*a.length)];
 const f=n=>(Math.round(n*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2});
-const e=n=>'€'+f(n);
+const e=n=>{const r=Math.round(n*100)/100;return '€'+(Number.isInteger(r)?f(r):r.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}))};
 const fmtU=(a,u)=>u==='€'?e(a):u==='%'?f(a)+'%':u==='€k'?'€'+f(a)+'k':f(a)+' '+u;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
+const ol=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+
+/* ---------- question generators: q, a (answer), u (unit), s (steps), w (trap) ---------- */
+const PS={5:(b,a)=>[`10% of ${e(b)} = ${e(b/10)} (move the decimal one place left)`,`5% is half of that: ${e(a)}`],
+10:(b,a)=>[`Move the decimal one place left: ${e(b)} → ${e(a)}`],
+15:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`5% is half of that: ${e(b/20)}`,`Add them: ${e(b/10)} + ${e(b/20)} = ${e(a)}`],
+20:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`20% is double that: ${e(a)}`],
+25:(b,a)=>[`25% is a quarter, so halve twice`,`${e(b)} → ${e(b/2)} → ${e(a)}`],
+30:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`30% is three of those: ${e(a)}`],
+40:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`40% is four of those: ${e(a)}`],
+60:(b,a)=>[`50% of ${e(b)} = ${e(b/2)}`,`10% = ${e(b/10)}`,`60% = 50% + 10% = ${e(a)}`],
+75:(b,a)=>[`A quarter of ${e(b)} = ${e(b/4)}`,`75% = whole minus a quarter: ${e(b)} − ${e(b/4)} = ${e(a)}`],
+12.5:(b,a)=>[`12.5% is an eighth, so halve three times`,`${e(b)} → ${e(b/2)} → ${e(b/4)} → ${e(a)}`]};
+const DS={10:(m,r)=>[`÷10: move the decimal → ${e(r)}`],12:(m,r)=>[`Split ÷12 into ÷3 then ÷4`,`${f(m)} ÷ 3 = ${f(m/3)}`,`${f(m/3)} ÷ 4 = ${e(r)}`],
+15:(m,r)=>[`Split ÷15 into ÷3 then ÷5`,`${f(m)} ÷ 3 = ${f(m/3)}`,`${f(m/3)} ÷ 5 = ${e(r)}`],
+16:(m,r)=>[`÷16 = halve four times`,`${f(m)} → ${f(m/2)} → ${f(m/4)} → ${f(m/8)} → ${e(r)}`],
+20:(m,r)=>[`Split ÷20 into ÷2 then ÷10`,`${f(m)} ÷ 2 = ${f(m/2)}`,`${f(m/2)} ÷ 10 = ${e(r)}`]};
 
 const T=[
 {id:'pct',name:'Percentages',g:[
-()=>{const p=P([5,10,15,20,25,30,40,60,75,12.5]);const b=p===12.5?R(2,30)*80:R(4,48)*50;const a=b*p/100;
-const how={5:'10%, then halve',10:'move the decimal one place',15:'10% plus half of that',20:'10%, doubled',25:'divide by 4',30:'10% times 3',40:'10% times 4',60:'half, plus 10%',75:'the whole minus a quarter',12.5:'divide by 8'}[p];
-return{q:`What is ${p}% of ${e(b)}?`,a,u:'€',tip:`${p}% = ${how}. 10% of ${e(b)} is ${e(b/10)}, so ${e(a)}.`}},
-()=>{const p=P([5,10,20,25,40,50,75]);const y=R(2,20)*100;const x=y*p/100;
-return{q:`${e(x)} is what % of ${e(y)}?`,a:p,u:'%',tip:`Make it a fraction and simplify: ${f(x)}/${f(y)} = ${p}/100. Know these by heart: ½ = 50, ¼ = 25, ⅕ = 20, 1/10 = 10, 1/20 = 5.`}}]},
+()=>{const p=P([5,10,15,20,25,30,40,60,75,12.5]),b=p===12.5?R(2,30)*80:R(4,48)*50,a=b*p/100;return{q:`What is ${p}% of ${e(b)}?`,a,u:'€',s:PS[p](b,a)}},
+()=>{const p=P([5,10,20,25,40,50,75]),y=R(2,20)*100,x=y*p/100,k=y/100;return{q:`${e(x)} is what % of ${e(y)}?`,a:p,u:'%',s:[`Percent = part ÷ whole: ${f(x)} ÷ ${f(y)}`,`Divide both by ${k} so the whole becomes 100: ${f(x/k)} ÷ 100`,`So it's ${p}%`],w:`The whole (${e(y)}) always goes at the bottom.`}}]},
 {id:'vat',name:'VAT 21%',g:[
-()=>{const b=R(2,40)*50;return{q:`Your quote is ${e(b)} excl. VAT. Price incl. 21%?`,a:b*1.21,u:'€',tip:`Add 20%, then 1%: ${f(b)} + ${f(b*.2)} + ${f(b*.01)} = ${e(b*1.21)}.`}},
-()=>{const b=R(2,40)*50,i=b*1.21;return{q:`Client's budget is ${e(i)} incl. VAT. What do you invoice before VAT?`,a:b,u:'€',tip:`Divide by 1.21: ${e(i)} ÷ 1.21 = ${e(b)}. Check: ${e(b)} + 20% + 1% = ${e(i)}.`}},
-()=>{const b=R(2,40)*50;return{q:`How much VAT on a ${e(b)} invoice?`,a:b*.21,u:'€',tip:`20% + 1%: ${f(b*.2)} + ${f(b*.01)} = ${e(b*.21)}.`}}]},
+()=>{const b=R(2,40)*50;return{q:`Your quote is ${e(b)} excl. VAT. What's the price incl. 21%?`,a:b*1.21,u:'€',s:[`20% of ${e(b)}: 10% is ${e(b/10)}, doubled = ${e(b*.2)}`,`1% of ${e(b)} = ${e(b/100)}`,`Add all three: ${e(b)} + ${e(b*.2)} + ${e(b/100)} = ${e(b*1.21)}`]}},
+()=>{const b=R(2,40)*50,i=b*1.21;return{q:`The client's budget is ${e(i)} incl. VAT. What do you invoice before VAT?`,a:b,u:'€',s:[`Excl. = incl. ÷ 1.21`,`Estimate: VAT is a bit more than a sixth of the incl. price. ${e(i)} ÷ 6 ≈ ${e(Math.round(i/6))}`,`${e(i)} − ${e(Math.round(i/6))} ≈ ${e(Math.round(i*5/6))}, nudge down a little → ${e(b)}`,`Check: ${e(b)} + 20% + 1% = ${e(i)}`],w:`Taking 21% off gives ${e(i*.79)}, which is too low.`}},
+()=>{const b=R(2,40)*50;return{q:`How much VAT goes on a ${e(b)} invoice?`,a:b*.21,u:'€',s:[`20%: 10% is ${e(b/10)}, doubled = ${e(b*.2)}`,`1%: ${e(b/100)}`,`VAT = ${e(b*.2)} + ${e(b/100)} = ${e(b*.21)}`]}}]},
 {id:'mar',name:'Margin & markup',g:[
-()=>{const m=P([20,25,30,40,50,60]),p=R(2,20)*20,c=p*(1-m/100);return{q:`You buy for ${e(c)} and sell for ${e(p)}. Gross margin?`,a:m,u:'%',tip:`Profit ${e(p-c)} ÷ price ${e(p)} = ${m}%. Margin divides by the price, not the cost.`}},
-()=>{const m=P([20,25,40,50,60,75,80]),p=R(2,20)*20,c=p*(1-m/100);return{q:`Cost is ${e(c)}. You want a ${m}% margin. What price?`,a:p,u:'€',tip:`Price = cost ÷ (1 − margin) = ${f(c)} ÷ ${f(1-m/100)} = ${e(p)}. Just adding ${m}% to cost gives ${e(c*(1+m/100))}, which is a smaller margin.`}},
-()=>{const[k,m]=P([[20,16.7],[25,20],[50,33.3],[100,50],[200,66.7]]);return{q:`A ${k}% markup equals what margin?`,a:m,u:'%',tol:.6,tip:`Margin = markup ÷ (1 + markup) = ${f(k/100)} ÷ ${f(1+k/100)} ≈ ${m}%. Markup always sounds bigger than margin.`}}]},
+()=>{const m=P([20,25,30,40,50,60]),p=R(2,20)*20,c=p*(1-m/100);return{q:`You buy for ${e(c)} and sell for ${e(p)}. What's your gross margin?`,a:m,u:'%',s:[`Profit = ${e(p)} − ${e(c)} = ${e(p-c)}`,`Margin = profit ÷ selling price = ${f(p-c)} ÷ ${f(p)}`,`= ${m}%`],w:`Dividing by the cost gives the markup (${f((p-c)/c*100)}%), not the margin.`}},
+()=>{const m=P([20,25,40,50,60,75,80]),p=R(2,20)*20,c=p*(1-m/100);return{q:`Cost is ${e(c)}. You want a ${m}% margin. What price?`,a:p,u:'€',s:[`If ${m}% of the price is profit, cost is the other ${100-m}%`,`So price = cost ÷ ${f(1-m/100)} = ${f(c)} ÷ ${f(1-m/100)} = ${e(p)}`,`Check: profit ${e(p-c)} ÷ ${e(p)} = ${m}%`],w:`Just adding ${m}% to the cost gives ${e(c*(1+m/100))}, a smaller margin.`}},
+()=>{const[k,m]=P([[20,16.7],[25,20],[50,33.3],[100,50],[200,66.7]]);return{q:`A ${k}% markup equals what margin?`,a:m,u:'%',tol:.6,s:[`Picture a cost of €100. A ${k}% markup makes the price €${100+k}`,`Profit is €${k}`,`Margin = €${k} ÷ €${100+k} ${Number.isInteger(m)?'=':'≈'} ${m}%`],w:`Markup always sounds bigger than margin. Know which one people mean.`}}]},
 {id:'dis',name:'Discounts',g:[
-()=>{const d=P([10,15,20,25,30,40]),p=R(2,30)*20,a=p*(1-d/100);return{q:`${e(p)} with ${d}% off?`,a,u:'€',tip:`${d}% of ${e(p)} is ${e(p*d/100)}, so you pay ${e(a)} (${100-d}%).`}},
-()=>{const d=P([10,20,25,40,50]),o=R(2,30)*20,s=o*(1-d/100);return{q:`After ${d}% off it costs ${e(s)}. Original price?`,a:o,u:'€',tip:`${e(s)} is ${100-d}% of the original: ${f(s)} ÷ ${f(1-d/100)} = ${e(o)}. Adding ${d}% back gives ${e(s*(1+d/100))}, too low.`}},
-()=>{const a1=P([10,20,25,30,50]),a2=P([10,20,25]),k=(100-a1)*(100-a2)/100,t=100-k;return{q:`${a1}% off, then another ${a2}% off. Total discount?`,a:t,u:'%',tol:.6,tip:`Not ${a1+a2}%. Multiply what you keep: ${100-a1}% × ${100-a2}% = ${f(k)}% kept, so ${f(t)}% off.`}}]},
+()=>{const d=P([10,15,20,25,30,40]),p=R(2,30)*20,a=p*(1-d/100);return{q:`${e(p)} with ${d}% off?`,a,u:'€',s:[`${d}% of ${e(p)} = ${e(p*d/100)}`,`Take it off: ${e(p)} − ${e(p*d/100)} = ${e(a)}`,`(Same as paying ${100-d}% of the price)`]}},
+()=>{const d=P([10,20,25,40,50]),o=R(2,30)*20,s=o*(1-d/100);return{q:`After ${d}% off it costs ${e(s)}. What was the original price?`,a:o,u:'€',s:[`${e(s)} is ${100-d}% of the original`,`Original = ${f(s)} ÷ ${f(1-d/100)} = ${e(o)}`,`Check: ${e(o)} − ${d}% = ${e(s)}`],w:`Adding ${d}% back gives ${e(s*(1+d/100))}, which is too low.`}},
+()=>{const a1=P([10,20,25,30,50]),a2=P([10,20,25]),k=(100-a1)*(100-a2)/100,t=100-k;return{q:`${a1}% off, then another ${a2}% off. What's the total discount?`,a:t,u:'%',tol:.6,s:[`First discount: you pay ${100-a1}%`,`Second: you pay ${100-a2}% of that → ${f((100-a1)/100)} × ${f((100-a2)/100)} = ${f(k/100)}`,`You pay ${f(k)}%, so the total is ${f(t)}% off`],w:`Not ${a1+a2}%. The second discount comes off a price that's already lower.`}}]},
 {id:'eq',name:'Equity & valuation',g:[
-()=>{const pc=P([10,20,25,40,50]),post=R(2,20)*100,i=post*pc/100;return{q:`Investor puts in €${f(i)}k at a €${f(post-i)}k pre-money valuation. What % do they get?`,a:pc,u:'%',tip:`Post-money = pre + cash = €${f(post)}k. Their share = ${f(i)} ÷ ${f(post)} = ${pc}%. Dividing by pre-money overstates it.`}},
-()=>{const o=P([100,80,60,50,40]),g=P([10,20,25]),a=o*(1-g/100);return{q:`You own ${o}%. A new round sells ${g}% of the company. Your stake after?`,a,u:'%',tip:`Everyone keeps ${100-g}% of what they had: ${o}% × ${f(1-g/100)} = ${f(a)}%.`}},
-()=>{const p=P([5,10,20,25]),i=R(1,20)*10,post=i/(p/100);return{q:`Offer: €${f(i)}k for ${p}%. Post-money valuation?`,a:post,u:'€k',tip:`Post = cash ÷ share = ${f(i)}k ÷ ${f(p/100)} = €${f(post)}k. Pre-money (what the business is valued at before the cash) = €${f(post-i)}k.`}},
-()=>{const s=P([5,10,20,25,30,40]),v=R(1,20)*100;return{q:`You hold ${s}% of a company valued at €${f(v)}k. What's your stake worth?`,a:v*s/100,u:'€k',tip:`10% of ${f(v)}k is ${f(v/10)}k, so ${s}% = €${f(v*s/100)}k. That's paper value until someone actually buys.`}}]},
+()=>{const pc=P([10,20,25,40,50]),post=R(2,20)*100,i=post*pc/100;return{q:`An investor puts in €${f(i)}k at a €${f(post-i)}k pre-money valuation. What % do they get?`,a:pc,u:'%',s:[`Post-money = pre + cash = €${f(post-i)}k + €${f(i)}k = €${f(post)}k`,`Their share = cash ÷ post-money = ${f(i)} ÷ ${f(post)}`,`= ${pc}%`],w:`Dividing by the pre-money gives ${f(i/(post-i)*100)}%, which is too high.`}},
+()=>{const o=P([100,80,60,50,40]),g=P([10,20,25]),a=o*(1-g/100);return{q:`You own ${o}%. A new round sells ${g}% of the company. What's your stake after?`,a,u:'%',s:[`New shares dilute everyone. You keep ${100-g}% of your stake`,`${o}% × ${f(1-g/100)}`,`= ${f(a)}%`]}},
+()=>{const p=P([5,10,20,25]),i=R(1,20)*10,post=i/(p/100);return{q:`Offer: €${f(i)}k for ${p}%. What's the post-money valuation?`,a:post,u:'€k',s:[`Post-money = cash ÷ share`,`€${f(i)}k ÷ ${f(p/100)} = €${f(post)}k`,`Pre-money = €${f(post)}k − €${f(i)}k = €${f(post-i)}k`]}},
+()=>{const s=P([5,10,20,25,30,40]),v=R(1,20)*100;return{q:`You hold ${s}% of a company valued at €${f(v)}k. What's your stake worth?`,a:v*s/100,u:'€k',s:s===10?[`10% of €${f(v)}k = €${f(v/10)}k`]:[`10% of €${f(v)}k = €${f(v/10)}k`,`${s}% is ${f(s/10)} × that = €${f(v*s/100)}k`],w:`It's only paper value until someone actually buys.`}}]},
 {id:'be',name:'Break-even',g:[
-()=>{const c=P([5,10,15,20,25,40,50]),v=R(1,12)*5,p=v+c,u=R(2,30)*10,fx=c*u;return{q:`Fixed costs ${e(fx)}/month. You sell at ${e(p)}, each unit costs ${e(v)} to make. Units to break even?`,a:u,u:'units',tip:`Each sale contributes ${e(p)} − ${e(v)} = ${e(c)}. ${e(fx)} ÷ ${e(c)} = ${u} units.`}},
-()=>{const pr=P([60,65,150,200,250]),fx=pr*R(2,10);return{q:`Monthly costs are ${e(fx)} and one project pays ${e(pr)}. Projects needed to cover costs?`,a:fx/pr,u:'projects',tip:`${e(fx)} ÷ ${e(pr)} = ${fx/pr}. Everything above that is profit.`}}]},
+()=>{const c=P([5,10,15,20,25,40,50]),v=R(1,12)*5,p=v+c,u=R(2,30)*10,fx=c*u;return{q:`Fixed costs are ${e(fx)}/month. You sell at ${e(p)}, and each unit costs ${e(v)} to make. How many units to break even?`,a:u,u:'units',s:[`Each sale contributes ${e(p)} − ${e(v)} = ${e(c)}`,`Units = fixed costs ÷ contribution = ${f(fx)} ÷ ${f(c)}`,`= ${u} units`],w:`Dividing by the full price (${e(p)}) ignores your unit costs and undercounts.`}},
+()=>{const pr=P([60,65,150,200,250]),fx=pr*R(2,10);return{q:`Monthly costs are ${e(fx)} and one project pays ${e(pr)}. How many projects to cover your costs?`,a:fx/pr,u:'projects',s:[`${e(fx)} ÷ ${e(pr)}`,`= ${fx/pr} projects`,`Project ${fx/pr+1} is your first profit`]}}]},
 {id:'rate',name:'Rates & income',g:[
-()=>{const r=R(6,16)*25,d=P([10,12,15,16,20]),m=r*d;const sp={10:'÷10',12:'÷3, then ÷4',15:'÷3, then ÷5',16:'halve four times',20:'÷2, then ÷10'}[d];return{q:`You want ${e(m)}/month and have ${d} billable days. Day rate?`,a:r,u:'€/day',tip:`${e(m)} ÷ ${d} = ${e(r)}. Split it: ÷${d} = ${sp}.`}},
-()=>{const h=P([8,10,12,16,20,25,40]),hr=R(5,24)*5,F=hr*h;return{q:`Project fee ${e(F)}, takes ${h} hours in total. Effective hourly rate?`,a:hr,u:'€/hr',tip:`${e(F)} ÷ ${h} = ${e(hr)}/hr. Count calls and revisions in the hours.`}},
-()=>{const hr=P([12,13,14,15,16,18,20]),h=P([12,16,20,24]),a=hr*h*4;return{q:`${e(hr)}/hr at ${h} hours a week. Income over 4 weeks?`,a,u:'€',tip:`${hr} × ${h} = ${e(hr*h)}/week, × 4 = ${e(a)}. A calendar month is ~4.33 weeks, so about ${e(Math.round(hr*h*4.33))}.`}}]},
+()=>{const r=R(6,16)*25,d=P([10,12,15,16,20]),m=r*d;return{q:`You want ${e(m)}/month and have ${d} billable days. What's your day rate?`,a:r,u:'€/day',s:[`Day rate = ${e(m)} ÷ ${d}`,...DS[d](m,r)]}},
+()=>{const h=P([8,10,12,16,20,25,40]),hr=R(5,24)*5,F=hr*h;return{q:`A project pays ${e(F)} and takes ${h} hours in total. What's your effective hourly rate?`,a:hr,u:'€/hr',s:[`Hourly = fee ÷ hours = ${f(F)} ÷ ${h}`,`= ${e(hr)}/hr`],w:`Count calls, revisions and admin in the hours, or the rate looks better than it is.`}},
+()=>{const hr=P([12,13,14,15,16,18,20]),h=P([12,16,20,24]),a=hr*h*4;return{q:`${e(hr)}/hr at ${h} hours a week. How much over 4 weeks?`,a,u:'€',s:[`Per week: ${hr} × ${h} = ${e(hr*h)}`,`× 4 weeks = ${e(a)}`,`A calendar month is ~4.33 weeks, so a month is about ${e(Math.round(hr*h*4.33))}`]}}]},
 {id:'roi',name:'ROI & payback',g:[
-()=>{const s=R(1,20)*500,r=P([10,20,25,30,50,60,100,150]),b=s*(1+r/100);return{q:`You spend ${e(s)} on a campaign and it brings in ${e(b)} (no other costs). ROI?`,a:r,u:'%',tip:`Gain ${e(b-s)} ÷ cost ${e(s)} = ${r}%. ROI uses the gain, not the total returned.`}},
-()=>{const mo=R(2,20)*50,m=P([3,4,6,8,10,12,18,24]),i=mo*m;return{q:`A ${e(i)} investment earns ${e(mo)}/month profit. Payback in months?`,a:m,u:'months',tip:`${e(i)} ÷ ${e(mo)} = ${m} months.`}}]},
+()=>{const s=R(1,20)*500,r=P([10,20,25,30,50,60,100,150]),b=s*(1+r/100);return{q:`You spend ${e(s)} on a campaign and it brings in ${e(b)} (no other costs). What's the ROI?`,a:r,u:'%',s:[`Gain = ${e(b)} − ${e(s)} = ${e(b-s)}`,`ROI = gain ÷ cost = ${f(b-s)} ÷ ${f(s)}`,`= ${r}%`],w:`ROI is the gain over cost, not the total you got back (that would be ${f(b/s*100)}%).`}},
+()=>{const mo=R(2,20)*50,m=P([3,4,6,8,10,12,18,24]),i=mo*m;return{q:`A ${e(i)} investment earns ${e(mo)}/month profit. How many months to pay back?`,a:m,u:'months',s:[`Payback = investment ÷ monthly profit`,`${e(i)} ÷ ${e(mo)} = ${m} months`]}}]},
 {id:'gr',name:'Growth & trading',g:[
-()=>{const r=P([3,4,6,8,9,12,18,24]);return{q:`At ${r}% a year, roughly how many years to double?`,a:72/r,u:'years',tol:.3,tip:`Rule of 72: 72 ÷ ${r} = ${f(72/r)}. Works per month for monthly rates too.`}},
-()=>{const x=R(1,20)*1000,g=P([5,10,20,50]),y1=x*(1+g/100),y2=y1*(1+g/100);return{q:`${e(x)} grows ${g}% a year for 2 years. End value?`,a:y2,u:'€',tip:`Year 1: ${e(x)} + ${g}% = ${e(y1)}. Year 2: ${e(y1)} + ${g}% = ${e(y2)}. Not ${e(x*(1+2*g/100))}: growth compounds.`}},
-()=>{const[l,a]=P([[10,11.1],[20,25],[25,33.3],[40,66.7],[50,100]]);return{q:`Your account drops ${l}%. What gain gets you back to even?`,a,u:'%',tol:.6,tip:`After −${l}% you have ${100-l}% left. Gain needed = ${l} ÷ ${100-l} ≈ ${a}%. Losses cost more than they look.`}}]}
+()=>{const r=P([3,4,6,8,9,12,18,24]);return{q:`At ${r}% a year, roughly how many years until your money doubles?`,a:72/r,u:'years',tol:.3,s:[`Rule of 72: years to double ≈ 72 ÷ yearly %`,`72 ÷ ${r} = ${f(72/r)} years`]}},
+()=>{const x=R(1,20)*1000,g=P([5,10,20,50]),y1=x*(1+g/100),y2=y1*(1+g/100);return{q:`${e(x)} grows ${g}% a year for 2 years. What's the end value?`,a:y2,u:'€',s:[`Year 1: ${e(x)} + ${g}% (${e(x*g/100)}) = ${e(y1)}`,`Year 2: ${e(y1)} + ${g}% (${e(y1*g/100)}) = ${e(y2)}`],w:`Not ${e(x*(1+2*g/100))}. Year 2 grows on the bigger number.`}},
+()=>{const[l,a]=P([[10,11.1],[20,25],[25,33.3],[40,66.7],[50,100]]);return{q:`Your account drops ${l}%. What gain gets you back to even?`,a,u:'%',tol:.6,s:[`After −${l}% you have ${100-l}% left`,`Gain needed = loss ÷ what's left = ${l} ÷ ${100-l}`,`${Number.isInteger(a)?'=':'≈'} ${a}%`],w:`Losses cost more than they look. Protect the downside first.`}}]}
 ];
 
+/* ---------- lessons ---------- */
+const L={
+pct:{idea:'A percentage means "per hundred". Find 10% first, then build every other percentage from it.',formula:['X% of Y = Y × X ÷ 100','What % is A of B? = A ÷ B × 100'],
+ex:{t:'15% of €2,400',s:['10% of €2,400 = €240 (move the decimal one place left)','5% is half of that = €120','15% = €240 + €120 = €360']},
+fast:['25% = divide by 4. 20% = divide by 5. 12.5% = divide by 8.','Flip it when it\'s easier: 4% of 75 = 75% of 4 = 3.','For "what %", simplify the fraction: 30 out of 120 = 1/4 = 25%.'],
+trap:'The whole always goes at the bottom. "What % is 30 of 120?" is 30 ÷ 120, not the other way round.',
+deal:'"You\'re asking for 15% off a €2,400 project. That\'s €360 out of my fee."'},
+vat:{idea:'Most services in the Netherlands carry 21% VAT. Clients usually talk incl. VAT, but you keep the excl. amount. Know both.',formula:['Incl. = excl. × 1.21','Excl. = incl. ÷ 1.21','VAT = excl. × 0.21'],
+ex:{t:'€800 excl. → incl.',s:['20% of €800 = €160','1% of €800 = €8','€800 + €160 + €8 = €968']},
+fast:['× 1.21 is just "add 20%, then add 1%".','Going back: the VAT inside an incl. price is a bit more than a sixth of it (about 17.4%).','€1,210 incl. = €1,000 excl. Use it as your anchor.'],
+trap:'Removing VAT is not "minus 21%". €1,210 − 21% = €956, but the real excl. price is €1,000.',
+deal:'Always ask: "Is that budget incl. or excl. VAT?" A €1,000 incl. budget is only €826 for you.'},
+mar:{idea:'Margin is how much of the price is profit. Markup is how much you added on top of the cost. Same profit, different base.',formula:['Margin = profit ÷ price','Markup = profit ÷ cost','Price for a target margin = cost ÷ (1 − margin)'],
+ex:{t:'Cost €60, you want a 40% margin',s:['1 − 0.40 = 0.60','€60 ÷ 0.6 = €100','Check: profit €40 ÷ price €100 = 40%']},
+fast:['÷ 0.5 = double. ÷ 0.75 = add a third. ÷ 0.8 = add a quarter.','Markup 25% = 20% margin. Markup 50% = 33% margin. Markup 100% = 50% margin.'],
+trap:'Adding 40% to a €60 cost gives €84, which is only a 28.6% margin.',
+deal:'If a supplier says "we only add 50%", they keep a third of everything you pay.'},
+dis:{idea:'Think in terms of what\'s left to pay, not what\'s taken off.',formula:['Price after discount = price × (1 − discount)','Original price = sale price ÷ (1 − discount)'],
+ex:{t:'€240 with 25% off',s:['25% of €240 = €60 (divide by 4)','€240 − €60 = €180','Same as paying 75%: €240 × 0.75 = €180']},
+fast:['Stacked discounts multiply: 20% then 10% = 0.8 × 0.9 = 0.72, so 28% off.','After 20% off, adding 20% back does not restore the price: €100 → €80 → €96.'],
+trap:'A discount hits your profit much harder than your price. On a 40% margin, 10% off cuts your profit by a quarter.',
+deal:'Never give a discount for free. "I can do 10% off if you pay upfront" or "if we drop the second revision round".'},
+eq:{idea:'An investor buys a share of the company as it will be after their money goes in.',formula:['Post-money = pre-money + investment','Investor % = investment ÷ post-money','Post-money = investment ÷ investor %'],
+ex:{t:'Offer: €50k for 10%',s:['Post-money = €50k ÷ 0.10 = €500k','Pre-money = €500k − €50k = €450k','So they value your business at €450k before their cash']},
+fast:['Dilution: your new % = old % × (1 − % sold). Own 60%, sell 25% → 60 × 0.75 = 45%.','Your stake\'s value = your % × valuation.'],
+trap:'€100k at a €400k pre-money is 20%, not 25%. Divide by the post-money (€500k), not the pre-money.',
+deal:'Negotiate the pre-money valuation, not just the percentage. That number is what your work so far is worth.'},
+be:{idea:'Each sale chips in a little toward your fixed costs. You break even when those chips cover the monthly bill.',formula:['Contribution per unit = price − variable cost','Break-even units = fixed costs ÷ contribution'],
+ex:{t:'Fixed costs €3,000/month, price €60, unit cost €35',s:['Contribution = €60 − €35 = €25 per unit','€3,000 ÷ €25 = 120 units','Unit 121 is your first profit']},
+fast:['÷ 25 = × 4 then ÷ 100. ÷ 50 = × 2 then ÷ 100. ÷ 20 = ÷ 2 then ÷ 10.'],
+trap:'Use the contribution, not the price. €3,000 ÷ €60 = 50 units would leave you €1,750 short.',
+deal:'Know your floor before a call: below your variable cost, every sale loses money.'},
+rate:{idea:'Your rate is your income target split over the time you can actually bill. Not over all the time you work.',formula:['Day rate = monthly target ÷ billable days','Effective hourly = fee ÷ all hours spent'],
+ex:{t:'€3,000/month target, 15 billable days',s:['Split ÷ 15 into ÷ 3 then ÷ 5','€3,000 ÷ 3 = €1,000','€1,000 ÷ 5 = €200 a day']},
+fast:['A month is about 4.33 weeks.','€15/hr × 20 hrs/week ≈ €1,300/month.','÷ 16 = halve four times.'],
+trap:'Billable days are not working days. Admin, outreach and revisions take time you can\'t bill.',
+deal:'Quote per project, but check the hourly in your head. €600 for a job that really takes 20 hours is €30/hr.'},
+roi:{idea:'ROI is what you got back on top of what you put in, as a % of what you put in.',formula:['ROI = (return − cost) ÷ cost','Payback months = investment ÷ monthly profit'],
+ex:{t:'€2,000 on ads brings in €2,600',s:['Gain = €2,600 − €2,000 = €600','€600 ÷ €2,000 = 0.30','ROI = 30%']},
+fast:['Doubling your money = 100% ROI.','€6,000 that earns €500/month profit pays back in 12 months.'],
+trap:'ROI uses profit, not revenue. If those €2,600 in sales cost €1,000 to deliver, your real ROI is −20%.',
+deal:'"This €1,200 brand package pays for itself if it brings in two extra €600 clients."'},
+gr:{idea:'Growth compounds, and losses hurt more than they look.',formula:['Years to double ≈ 72 ÷ yearly %','Gain needed to recover = loss ÷ (100 − loss)'],
+ex:{t:'Your account drops 20%',s:['You have 80% left','To recover: 20 ÷ 80 = 0.25','You need +25% just to get back to even']},
+fast:['+10% twice = × 1.21, the same number as VAT.','At 6% a year your money doubles in about 12 years.'],
+trap:'−50% needs +100% to recover. Cutting losses early matters more than catching big wins.',
+deal:'"At 8% a year, this money doubles in about 9 years."'}
+};
 
+/* ---------- state ---------- */
 const ALL=T.map(t=>t.id),N=10;
 let S={};try{S=JSON.parse(localStorage.getItem('hm1')||'{}')||{}}catch(_){S={}}
-const init=()=>{S.t=S.t||{};S.ds=S.ds||0;S.bds=S.bds||0;S.hist=S.hist||[]};init();
+const init=()=>{S.t=S.t||{};S.ds=S.ds||0;S.bds=S.bds||0;S.hist=S.hist||[];S.xp=S.xp||0;S.r=S.r||{};S.b=S.b||{};S.bc=S.bc||0};init();
 const save=()=>{try{localStorage.setItem('hm1',JSON.stringify(S))}catch(_){}};
-let sel=new Set(ALL),cur=null,start=0,done=false,streak=0,tick=null,inp='',mode='session',res=[],resetArm=false;
+let sel=new Set(ALL),cur=null,start=0,done=false,streak=0,tick=null,inp='',mode='session',res=[],resetArm=false,sxp=0,lv0=null;
+
+const LV=[0,100,250,500,900,1400,2100,3000,4200,6000],TT=['Intern','Junior','Analyst','Associate','Senior Associate','Manager','Director','VP','Partner','Dealmaker'];
+const lvl=x=>{let i=0;while(i+1<LV.length&&x>=LV[i+1])i++;
+if(i===LV.length-1){const ex=Math.floor((x-LV[i])/2500);return{n:i+1+ex,t:TT[i]+(ex?' '+(ex+1):''),lo:LV[i]+ex*2500,hi:LV[i]+(ex+1)*2500}}
+return{n:i+1,t:TT[i],lo:LV[i],hi:LV[i+1]}};
+const drawLvl=(p)=>{const l=lvl(S.xp);$('#'+p+'lvn').textContent='Level '+l.n;$('#'+p+'lvt').textContent=l.t;
+$('#'+p+'xpi').style.width=Math.min(100,(S.xp-l.lo)/(l.hi-l.lo)*100)+'%';$('#'+p+'xpt').textContent=`${S.xp} XP · ${l.hi-S.xp} to next level`};
+const stars=id=>{const r=S.r[id]||[],n=r.length;if(n<5)return 0;const acc=r.reduce((a,x)=>a+x[0],0)/n,avg=r.reduce((a,x)=>a+x[1],0)/n;
+if(n>=15&&acc>=.9&&avg<8)return 3;if(n>=10&&acc>=.8&&avg<15)return 2;return acc>=.6?1:0};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const BD=[['first','First 10','Finish a session','1'],['perfect','Perfect','Score 10/10','10'],['d3','On a roll','3-day streak','3d'],['d7','Disciplined','7-day streak','7d'],
+['fast','Lightning','5 correct under 5s in a session','5s'],['c10','Combo 10','10 correct in a row','×10'],['round','Well-rounded','★ in every topic','★'],['master','Master','★★★ in any topic','★3'],['senior','Senior','Reach Senior Associate','SA']];
+const award=id=>{if(S.b[id])return false;S.b[id]=day();return true};
 
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const curDs=()=>S.last===day()||S.last===day(-1)?S.ds:0;
 const show=id=>{for(const x of ['home','play','sum'])$('#'+x).hidden=x!==id};
 
-const drawHome=()=>{const dn=S.last===day();$('#dstreak').textContent=curDs();$('#todayst').textContent=dn?'Done':'Not yet';$('#start').textContent=dn?'Another 10':"Start today's 10"};
+const drawHome=()=>{const dn=S.last===day();$('#dstreak').textContent=curDs();$('#todayst').textContent=dn?'Done':'Not yet';$('#start').textContent=dn?'Another 10':"Start today's 10";drawLvl('')};
 const drawChips=()=>{const all=sel.size===T.length;
 $('#chips').innerHTML=`<button type="button" class="chip ${all?'on':''}" data-id="all">All</button>`+T.map(t=>`<button type="button" class="chip ${!all&&sel.has(t.id)?'on':''}" data-id="${t.id}">${t.name}</button>`).join('')};
-const drawProg=()=>{if(mode==='free'){$('#prog').innerHTML=`<span>Practice · ${res.length} done · streak ${streak}</span>`;return}
+const drawProg=()=>{if(mode==='free'){$('#prog').innerHTML=`<span>Free practice · ${res.length} done</span>`;return}
 $('#prog').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<res.length?(res[i].ok?'ok':'no'):(i===res.length?'cur':'')}"></i>`).join('')};
+const drawCombo=()=>{$('#combo').textContent=streak>=2?`Combo ${streak}`+(streak>=5?' · 2× XP':streak>=3?' · 1.5× XP':''):''};
 const disp=()=>{const el=$('#ansv');if(!inp){el.textContent='0';el.classList.add('ph');return}el.classList.remove('ph');
 const k=inp.endsWith('k')?'k':'',s=k?inp.slice(0,-1):inp,[a,b]=s.split('.');
 el.textContent=(a?Number(a).toLocaleString('en-GB'):'0')+(b!==undefined?'.'+b:'')+k};
 
 const next=()=>{const id=P([...sel]),t=T.find(x=>x.id===id),q=P(t.g)();q.a=Math.round(q.a*100)/100;
 cur={...q,t:t.id,name:t.name};done=false;inp='';disp();
-$('#topic').textContent=t.name;$('#q').textContent=q.q;$('#unit').textContent=q.u;
-$('#fb').hidden=true;$('#skip').hidden=false;$('#go').textContent='Check';drawProg();
+$('#topic').textContent=t.name;$('#q').textContent=q.q;$('#unit').textContent=q.u;drawCombo();
+$('#fb').hidden=true;$('#skip').hidden=false;$('#go').textContent='Check';$('#pad').classList.remove('done');$('#mid').scrollTop=0;drawProg();
 start=performance.now();clearInterval(tick);$('#time').textContent='0s';
 tick=setInterval(()=>{$('#time').textContent=Math.floor((performance.now()-start)/1000)+'s'},250)};
-const begin=m=>{mode=m;res=[];streak=0;show('play');next()};
+const begin=m=>{mode=m;res=[];streak=0;sxp=0;lv0=lvl(S.xp).n;show('play');next()};
 
 const parse=v=>{let m=1;if(v.endsWith('k')){m=1e3;v=v.slice(0,-1)}if(!v||v==='.')return NaN;let n=parseFloat(v)*m;if(cur.u==='€k'&&m>1)n/=1e3;return n};
 
 const check=skip=>{const n=skip?NaN:parse(inp);if(!skip&&isNaN(n))return;
 clearInterval(tick);const s=(performance.now()-start)/1000,a=cur.a,d=Math.abs(n-a);
 const tol=cur.tol??Math.max(.01,Math.abs(a)*.01),ok=!skip&&d<=tol,close=!skip&&!ok&&d<=Math.abs(a)*.05;
-const st=S.t[cur.t]||(S.t[cur.t]={n:0,ok:0,s:0});st.n++;st.s+=s;if(ok){st.ok++;streak++}else streak=0;save();
-const ans=fmtU(a,cur.u);res.push({ok,s,name:cur.name,q:cur.q,ans,tip:cur.tip});
+const st=S.t[cur.t]||(S.t[cur.t]={n:0,ok:0,s:0});st.n++;st.s+=s;if(ok)st.ok++;
+(S.r[cur.t]=S.r[cur.t]||[]).push([ok?1:0,Math.round(s*10)/10]);S.r[cur.t]=S.r[cur.t].slice(-20);
+let gain=0,xl='';
+if(ok){streak++;S.bc=Math.max(S.bc,streak);const base=10+(s<5?10:s<10?5:0),mult=streak>=5?2:streak>=3?1.5:1;gain=Math.round(base*mult);
+xl=`+${gain} XP`+(s<5?' · lightning bonus':s<10?' · speed bonus':'')+(mult>1?` · ${mult}× combo`:'');
+const p=$('#pop');p.textContent='+'+gain+' XP';p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
+else{xl=streak>=3?`Combo of ${streak} lost`:'';streak=0}
+S.xp+=gain;sxp+=gain;if(S.bc>=10)award('c10');save();
+const ans=fmtU(a,cur.u);res.push({ok,s,name:cur.name,q:cur.q,ans,st:cur.s,w:cur.w});
 const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':close?'near':'bad');
-$('#verdict').textContent=skip?`Skipped. Answer: ${ans}`:ok?`Correct in ${s.toFixed(1)}s`+(s>10?'. Now get it under 10.':'.'):close?`Close. Exact: ${ans}`:`Not quite. Answer: ${ans}`;
-$('#tip').textContent=cur.tip;done=true;$('#skip').hidden=true;
-$('#go').textContent=mode==='session'&&res.length>=N?'Finish':'Next';buzz(ok?15:[30,40,30]);drawProg()};
+$('#verdict').textContent=skip?`Skipped. Answer: ${ans}`:ok?`Correct in ${s.toFixed(1)}s`:close?`Close. Exact answer: ${ans}`:`Not quite. Answer: ${ans}`;
+$('#xpline').textContent=xl;$('#xpline').hidden=!xl;
+$('#steps').innerHTML=ol(cur.s);const tr=$('#trap');tr.hidden=!cur.w;if(cur.w)tr.innerHTML='<b>Watch out:</b> '+esc(cur.w);
+done=true;$('#skip').hidden=true;$('#pad').classList.add('done');drawCombo();
+$('#go').textContent=mode==='session'&&res.length>=N?'See results':'Next question';buzz(ok?15:[30,40,30]);drawProg()};
 
 const finish=()=>{clearInterval(tick);const ok=res.filter(r=>r.ok).length,avg=res.reduce((x,r)=>x+r.s,0)/res.length;
 const by={};for(const r of res)(by[r.name]=by[r.name]||[]).push(r.s);
 let slow='–',sv=-1;for(const k in by){const v=by[k].reduce((x,y)=>x+y,0)/by[k].length;if(v>sv){sv=v;slow=k}}
 const t=day();if(S.last!==t){S.ds=S.last===day(-1)?S.ds+1:1;S.last=t;S.bds=Math.max(S.bds,S.ds)}
-S.hist.push({d:t,sc:ok,avg:+avg.toFixed(1)});S.hist=S.hist.slice(-60);save();
+const bonus=20+(ok===N?30:0);S.xp+=bonus;sxp+=bonus;
+S.hist.push({d:t,sc:ok,avg:+avg.toFixed(1)});S.hist=S.hist.slice(-60);
+const nb=[];const tryB=(c,id)=>{if(c&&award(id))nb.push(id)};
+tryB(true,'first');tryB(ok===N,'perfect');tryB(S.ds>=3,'d3');tryB(S.ds>=7,'d7');tryB(res.filter(r=>r.ok&&r.s<5).length>=5,'fast');
+tryB(ALL.every(id=>stars(id)>=1),'round');tryB(ALL.some(id=>stars(id)>=3),'master');tryB(lvl(S.xp).n>=5,'senior');save();
 $('#score').textContent=`${ok}/${N}`;$('#savg').textContent=avg.toFixed(1)+'s';$('#sslow').textContent=slow;
-$('#sline').textContent=ok===N?'Perfect round. Push the speed next.':ok>=8?'Strong. Now tighten the speed.':ok>=5?'Solid base. Study the misses below.':'Rough one. Read the misses, then go again.';
+$('#sline').textContent=ok===N?'Perfect round. Now push the speed.':ok>=8?'Strong. Tighten the speed next.':ok>=5?'Solid base. Go through the misses below.':'Rough one. Read the breakdowns below, then go again.';
+const l=lvl(S.xp);let ban='';
+if(l.n>lv0)ban+=`<div class="banner">Level up! You're now Level ${l.n}: ${esc(l.t)}</div>`;
+for(const id of nb){const b=BD.find(x=>x[0]===id);ban+=`<div class="banner">New badge: ${esc(b[1])} (${esc(b[2])})</div>`}
+$('#sban').innerHTML=ban;
+$('#sxp').textContent=`+${sxp} XP this session`;$('#slv').textContent=`Level ${l.n} · ${l.t}`;
+$('#sxpi').style.width=Math.min(100,(S.xp-l.lo)/(l.hi-l.lo)*100)+'%';$('#sxpt').textContent=`${l.hi-S.xp} XP to next level`;
 const m=res.filter(r=>!r.ok);
-$('#missed').innerHTML=m.length?'<p class="lbl">Review your misses</p>'+m.map(r=>`<div class="miss"><p>${esc(r.q)}</p><b>${esc(r.ans)}</b><small>${esc(r.tip)}</small></div>`).join(''):'';
-show('sum');$('#sum').scrollTop=0;drawHome();drawStats()};
+$('#missed').innerHTML=m.length?'<h2>Go through your misses</h2>'+m.map(r=>`<div class="miss"><p>${esc(r.q)}</p><b>${esc(r.ans)}</b><ol class="steps">${ol(r.st)}</ol>${r.w?`<p class="trap"><b>Watch out:</b> ${esc(r.w)}</p>`:''}</div>`).join(''):'';
+show('sum');$('#sum').scrollTop=0;drawHome();drawStats();buzz([20,60,20,60,40])};
 
 const key=k=>{if(k==='go'){if(!done)check();else if(mode==='session'&&res.length>=N)finish();else next();return}
 if(done)return;buzz(5);
@@ -302,16 +413,33 @@ else if(k==='.'){if(!inp.includes('.'))inp+=inp?'.':'0.'}
 else if(inp.length<10)inp=(inp==='0'?'':inp)+k;
 disp()};
 
-const drawStats=()=>{let n=0,o=0;
-$('#rows').innerHTML=T.map(t=>{const s=S.t[t.id];if(s){n+=s.n;o+=s.ok}const pc=s?Math.round(s.ok/s.n*100):0;
-return `<div class="row"><span>${t.name}</span><div class="bar"><i style="width:${pc}%"></i></div><b>${s?pc+'%':'–'}</b><small>${s?(s.s/s.n).toFixed(1)+'s':''}</small></div>`}).join('');
-$('#t-ds').textContent=curDs();$('#t-bds').textContent=S.bds;$('#t-ses').textContent=S.hist.length;$('#t-acc').textContent=n?Math.round(o/n*100)+'%':'–';
+const drawStats=()=>{let n=0,o=0;for(const id of ALL){const s=S.t[id];if(s){n+=s.n;o+=s.ok}}
+$('#rows').innerHTML=T.map(t=>{const r=S.r[t.id]||[],pc=r.length?Math.round(r.reduce((a,x)=>a+x[0],0)/r.length*100)+'%':'–';
+return `<div class="row"><span>${t.name}</span><span class="st">${starStr(stars(t.id))}</span><b>${pc}</b></div>`}).join('');
+drawLvl('p');$('#t-ds').textContent=curDs();$('#t-bc').textContent=S.bc;$('#t-ses').textContent=S.hist.length;$('#t-acc').textContent=n?Math.round(o/n*100)+'%':'–';
+$('#badges').innerHTML=BD.map(b=>`<div class="bd ${S.b[b[0]]?'':'off'}"><div class="ic">${esc(b[3])}</div><b>${esc(b[1])}</b><span>${esc(b[2])}</span></div>`).join('');
 const h=S.hist.slice(-14);
 $('#hist').innerHTML=h.length?h.map(x=>`<div><i style="height:${Math.max(3,x.sc*8.5)}%"></i><span>${x.sc}</span></div>`).join(''):'<p class="note">Finish a session to see your history.</p>'};
 
-const tab=t=>{for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const s of ['train','stats','tips'])$('#s-'+s).hidden=s!==t;if(t==='stats')drawStats()};
+const drawLearn=()=>{$('#tlist').innerHTML=T.map(t=>`<button class="tcard" type="button" data-l="${t.id}"><b>${t.name}</b><span class="st">${starStr(stars(t.id))}</span><span>${esc(L[t.id].idea)}</span></button>`).join('')};
+const lesson=id=>{const t=T.find(x=>x.id===id),l=L[id];
+$('#lesson').innerHTML=`<button class="back" type="button" id="lback">← All topics</button>
+<h1>${esc(t.name)}</h1><p class="idea">${esc(l.idea)}</p>
+<h3>The formula</h3><div class="formula">${l.formula.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+<h3>Worked example</h3><div class="ex"><p>${esc(l.ex.t)}</p><ol class="steps">${ol(l.ex.s)}</ol></div>
+<h3>Faster in your head</h3><ul class="list">${l.fast.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h3>Watch out</h3><p class="trap">${esc(l.trap)}</p>
+<h3>Use it in a deal</h3><p class="deal">${esc(l.deal)}</p>
+<button class="primary" type="button" id="lgo" style="margin-top:22px">Practice ${esc(t.name)} (10 questions)</button>`;
+$('#llist').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0;
+$('#lback').addEventListener('click',()=>{$('#lesson').hidden=true;$('#llist').hidden=false});
+$('#lgo').addEventListener('click',()=>{sel=new Set([id]);drawChips();tab('train');begin('session')})};
+
+const tab=t=>{for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const s of ['train','learn','stats'])$('#s-'+s).hidden=s!==t;
+if(t==='stats')drawStats();if(t==='learn')drawLearn();if(t==='train'&&!$('#home').hidden)drawHome()};
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>tab(b.dataset.t));
 
+$('#tlist').addEventListener('click',ev=>{const b=ev.target.closest('.tcard');if(b)lesson(b.dataset.l)});
 $('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const id=b.dataset.id;
 if(id==='all')sel=new Set(ALL);else if(sel.size===T.length)sel=new Set([id]);
 else{sel.has(id)?sel.delete(id):sel.add(id);if(!sel.size)sel=new Set(ALL)}drawChips()});
@@ -326,11 +454,12 @@ document.addEventListener('keydown',ev=>{if($('#play').hidden||$('#s-train').hid
 if(/^[0-9]$/.test(k))key(k);else if(k==='.'||k===',')key('.');else if(k==='k'||k==='K')key('k');
 else if(k==='Backspace')key('del');else if(k==='Enter')key('go');else if(k==='Escape')key('c');else return;ev.preventDefault()});
 
-$('#weak').addEventListener('click',()=>{const c=T.filter(t=>S.t[t.id]&&S.t[t.id].n>=3).sort((x,y)=>{const a=S.t[x.id],b=S.t[y.id];return a.ok/a.n-b.ok/b.n||b.s/b.n-a.s/a.n});
+$('#weak').addEventListener('click',()=>{const sc=id=>{const r=S.r[id]||[];return r.length?r.reduce((a,x)=>a+x[0],0)/r.length:2};
+const c=ALL.filter(id=>(S.r[id]||[]).length>=3).sort((a,b)=>sc(a)-sc(b));
 if(!c.length){$('#msg').textContent='Answer at least 3 questions in a topic first.';return}
-sel=new Set([c[0].id]);drawChips();tab('train');begin('session')});
-$('#reset').addEventListener('click',ev=>{if(!resetArm){resetArm=true;ev.target.textContent='Tap again to reset';setTimeout(()=>{resetArm=false;ev.target.textContent='Reset stats'},3000);return}
-S={};init();save();resetArm=false;ev.target.textContent='Reset stats';$('#msg').textContent='Stats cleared.';drawStats();drawHome()});
+sel=new Set([c[0]]);drawChips();tab('train');begin('session')});
+$('#reset').addEventListener('click',ev=>{if(!resetArm){resetArm=true;ev.target.textContent='Tap again to reset everything';setTimeout(()=>{resetArm=false;ev.target.textContent='Reset all progress'},3000);return}
+S={};init();save();resetArm=false;ev.target.textContent='Reset all progress';$('#msg').textContent='Progress cleared.';drawStats();drawHome()});
 
 drawChips();drawHome();drawStats();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
