@@ -73,6 +73,14 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
 .fb.near{border-color:var(--near);background:rgba(224,176,64,.12)}
 #verdict{font-weight:800;margin:0;font-size:17px}
 #xpline{margin:2px 0 0;color:var(--gold);font-weight:700;font-size:14px}
+.bh{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 6px}
+.kn{background:var(--panel);border-radius:14px;padding:4px 14px 12px;margin-top:12px}
+.kn .bh{margin-top:10px}
+.kr{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kr span{color:var(--soft)}.kr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.need{margin:0;font-weight:600;font-size:15px}
+.steps li b{display:block;color:var(--ink);font-weight:700}
+.steps li span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;color:var(--soft);font-size:15px;line-height:1.4}
 .steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:12px;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:700;display:grid;place-items:center}
@@ -145,7 +153,7 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
       <p id="q"></p>
       <div class="disp"><span id="ansv" class="ph">0</span><span id="unit"></span><span id="pop"></span></div>
       <button class="skip" id="skip" type="button">Skip</button>
-      <div class="fb" id="fb" hidden><p id="verdict"></p><p id="xpline"></p><ol class="steps" id="steps"></ol><p class="trap" id="trap" hidden></p></div>
+      <div class="fb" id="fb" hidden><p id="verdict"></p><p id="xpline"></p></div><div id="brk"></div>
     </div>
     <div class="pad" id="pad">
       <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="fn" data-k="del" aria-label="Delete">⌫</button>
@@ -195,6 +203,7 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
     <div id="hist"></div>
     <button class="ghost" id="reset" type="button" style="margin-top:22px">Reset all progress</button>
     <p id="msg"></p>
+    <p class="note" style="margin-top:18px;text-align:center">Head Math · version 4 (3 Dec)</p>
   </div>
 </section>
 </div>
@@ -216,58 +225,86 @@ const fmtU=(a,u)=>u==='€'?e(a):u==='%'?f(a)+'%':u==='€k'?'€'+f(a)+'k':f(a)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
 const ol=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+const brk=q=>`<div class="kn"><p class="bh">What you know</p>${q.k.map(x=>`<div class="kr"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}<p class="bh">What you need</p><p class="need">${esc(q.f)}</p></div>
+<p class="bh">How to work it out</p><ol class="steps">${q.s.map(x=>`<li><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</li>`).join('')}</ol>${q.w?`<p class="trap"><b>Watch out:</b> ${esc(q.w)}</p>`:''}`;
 
-/* ---------- question generators: q, a (answer), u (unit), s (steps), w (trap) ---------- */
-const PS={5:(b,a)=>[`10% of ${e(b)} = ${e(b/10)} (move the decimal one place left)`,`5% is half of that: ${e(a)}`],
-10:(b,a)=>[`Move the decimal one place left: ${e(b)} → ${e(a)}`],
-15:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`5% is half of that: ${e(b/20)}`,`Add them: ${e(b/10)} + ${e(b/20)} = ${e(a)}`],
-20:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`20% is double that: ${e(a)}`],
-25:(b,a)=>[`25% is a quarter, so halve twice`,`${e(b)} → ${e(b/2)} → ${e(a)}`],
-30:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`30% is three of those: ${e(a)}`],
-40:(b,a)=>[`10% of ${e(b)} = ${e(b/10)}`,`40% is four of those: ${e(a)}`],
-60:(b,a)=>[`50% of ${e(b)} = ${e(b/2)}`,`10% = ${e(b/10)}`,`60% = 50% + 10% = ${e(a)}`],
-75:(b,a)=>[`A quarter of ${e(b)} = ${e(b/4)}`,`75% = whole minus a quarter: ${e(b)} − ${e(b/4)} = ${e(a)}`],
-12.5:(b,a)=>[`12.5% is an eighth, so halve three times`,`${e(b)} → ${e(b/2)} → ${e(b/4)} → ${e(a)}`]};
-const DS={10:(m,r)=>[`÷10: move the decimal → ${e(r)}`],12:(m,r)=>[`Split ÷12 into ÷3 then ÷4`,`${f(m)} ÷ 3 = ${f(m/3)}`,`${f(m/3)} ÷ 4 = ${e(r)}`],
-15:(m,r)=>[`Split ÷15 into ÷3 then ÷5`,`${f(m)} ÷ 3 = ${f(m/3)}`,`${f(m/3)} ÷ 5 = ${e(r)}`],
-16:(m,r)=>[`÷16 = halve four times`,`${f(m)} → ${f(m/2)} → ${f(m/4)} → ${f(m/8)} → ${e(r)}`],
-20:(m,r)=>[`Split ÷20 into ÷2 then ÷10`,`${f(m)} ÷ 2 = ${f(m/2)}`,`${f(m/2)} ÷ 10 = ${e(r)}`]};
+/* ---------- question generators: q, a, u, k (what you know), f (what you need), s ([step, why]), w (trap) ---------- */
+const T10=b=>[`Find 10%: ${e(b)} → ${e(b/10)}`,'10% is the easy anchor: move the decimal one place left.'];
+const PS={5:(b,a)=>[T10(b),[`Halve it: ${e(a)}`,'5% is half of 10%.']],
+10:(b,a)=>[[`Move the decimal one place left: ${e(b)} → ${e(a)}`,'10% means one tenth, so divide by 10.']],
+15:(b,a)=>[T10(b),[`Halve that for 5%: ${e(b/20)}`,'5% is half of 10%.'],[`Add them: ${e(b/10)} + ${e(b/20)} = ${e(a)}`,'15% = 10% + 5%.']],
+20:(b,a)=>[T10(b),[`Double it: ${e(a)}`,'20% is two lots of 10%.']],
+25:(b,a)=>[[`Halve: ${e(b)} → ${e(b/2)}`,'Half is 50%.'],[`Halve again: ${e(a)}`,'Half of 50% is 25%, a quarter.']],
+30:(b,a)=>[T10(b),[`Times 3: ${e(a)}`,'30% is three lots of 10%.']],
+40:(b,a)=>[T10(b),[`Times 4: ${e(a)}`,'40% is four lots of 10%. Or double twice.']],
+60:(b,a)=>[[`Halve: ${e(b/2)}`,'That is 50%.'],T10(b),[`Add them: ${e(b/2)} + ${e(b/10)} = ${e(a)}`,'60% = 50% + 10%.']],
+75:(b,a)=>[[`Find a quarter: ${e(b)} → ${e(b/2)} → ${e(b/4)}`,'Halve twice to get 25%.'],[`Take it away: ${e(b)} − ${e(b/4)} = ${e(a)}`,'75% is everything except one quarter.']],
+12.5:(b,a)=>[[`Halve: ${e(b/2)}`,'That is 50%.'],[`Halve: ${e(b/4)}`,'That is 25%.'],[`Halve: ${e(a)}`,'That is 12.5%, one eighth.']]};
+const DS={10:(m,r)=>[[`÷10: ${e(m)} → ${e(r)}`,'Move the decimal one place left.']],
+12:(m,r)=>[[`${f(m)} ÷ 3 = ${f(m/3)}`,'÷12 is awkward, so split it: ÷3 then ÷4 (because 3 × 4 = 12).'],[`${f(m/3)} ÷ 4 = ${e(r)}`,'÷4 is just halving twice.']],
+15:(m,r)=>[[`${f(m)} ÷ 3 = ${f(m/3)}`,'÷15 is awkward, so split it: ÷3 then ÷5 (because 3 × 5 = 15).'],[`${f(m/3)} ÷ 5 = ${e(r)}`,'÷5 is the same as doubling, then ÷10.']],
+16:(m,r)=>[[`Halve four times: ${f(m)} → ${f(m/2)} → ${f(m/4)} → ${f(m/8)} → ${e(r)}`,'16 = 2 × 2 × 2 × 2, so ÷16 is four halvings.']],
+20:(m,r)=>[[`${f(m)} ÷ 2 = ${f(m/2)}`,'÷20 is ÷2 then ÷10 (because 2 × 10 = 20).'],[`${f(m/2)} ÷ 10 = ${e(r)}`,'Move the decimal one place left.']]};
 
 const T=[
 {id:'pct',name:'Percentages',g:[
-()=>{const p=P([5,10,15,20,25,30,40,60,75,12.5]),b=p===12.5?R(2,30)*80:R(4,48)*50,a=b*p/100;return{q:`What is ${p}% of ${e(b)}?`,a,u:'€',s:PS[p](b,a)}},
-()=>{const p=P([5,10,20,25,40,50,75]),y=R(2,20)*100,x=y*p/100,k=y/100;return{q:`${e(x)} is what % of ${e(y)}?`,a:p,u:'%',s:[`Percent = part ÷ whole: ${f(x)} ÷ ${f(y)}`,`Divide both by ${k} so the whole becomes 100: ${f(x/k)} ÷ 100`,`So it's ${p}%`],w:`The whole (${e(y)}) always goes at the bottom.`}}]},
+()=>{const p=P([5,10,15,20,25,30,40,60,75,12.5]),b=p===12.5?R(2,30)*80:R(4,48)*50,a=b*p/100;return{q:`What is ${p}% of ${e(b)}?`,a,u:'€',k:[['Amount',e(b)],['Percentage',p+'%']],f:`${p}% of the amount, in euros`,s:PS[p](b,a)}},
+()=>{const p=P([5,10,20,25,40,50,75]),y=R(2,20)*100,x=y*p/100,k=y/100;return{q:`${e(x)} is what % of ${e(y)}?`,a:p,u:'%',k:[['Part',e(x)],['Whole',e(y)]],f:'How big the part is compared to the whole, as a %',
+s:[[`Write it as part ÷ whole: ${f(x)} ÷ ${f(y)}`,'"What % of" always means part divided by whole.'],[`Divide both by ${k}: ${f(x/k)} ÷ 100`,`Dividing top and bottom by the same number keeps the value the same. ${k} turns the whole into 100.`],[`${f(x/k)} out of 100 = ${p}%`,'"Per cent" literally means "out of 100".']],w:`The whole (${e(y)}) always goes at the bottom.`}}]},
 {id:'vat',name:'VAT 21%',g:[
-()=>{const b=R(2,40)*50;return{q:`Your quote is ${e(b)} excl. VAT. What's the price incl. 21%?`,a:b*1.21,u:'€',s:[`20% of ${e(b)}: 10% is ${e(b/10)}, doubled = ${e(b*.2)}`,`1% of ${e(b)} = ${e(b/100)}`,`Add all three: ${e(b)} + ${e(b*.2)} + ${e(b/100)} = ${e(b*1.21)}`]}},
-()=>{const b=R(2,40)*50,i=b*1.21;return{q:`The client's budget is ${e(i)} incl. VAT. What do you invoice before VAT?`,a:b,u:'€',s:[`Excl. = incl. ÷ 1.21`,`Estimate: VAT is a bit more than a sixth of the incl. price. ${e(i)} ÷ 6 ≈ ${e(Math.round(i/6))}`,`${e(i)} − ${e(Math.round(i/6))} ≈ ${e(Math.round(i*5/6))}, nudge down a little → ${e(b)}`,`Check: ${e(b)} + 20% + 1% = ${e(i)}`],w:`Taking 21% off gives ${e(i*.79)}, which is too low.`}},
-()=>{const b=R(2,40)*50;return{q:`How much VAT goes on a ${e(b)} invoice?`,a:b*.21,u:'€',s:[`20%: 10% is ${e(b/10)}, doubled = ${e(b*.2)}`,`1%: ${e(b/100)}`,`VAT = ${e(b*.2)} + ${e(b/100)} = ${e(b*.21)}`]}}]},
+()=>{const b=R(2,40)*50;return{q:`Your quote is ${e(b)} excl. VAT. What's the price incl. 21%?`,a:b*1.21,u:'€',k:[['Price excl. VAT',e(b)],['VAT rate','21%']],f:'The total the client pays, VAT included',
+s:[[`20% of ${e(b)} = ${e(b*.2)}`,`10% is ${e(b/10)} (move the decimal), so 20% is double that.`],[`1% of ${e(b)} = ${e(b/100)}`,'1% means moving the decimal two places left.'],[`Add it all: ${e(b)} + ${e(b*.2)} + ${e(b/100)} = ${e(b*1.21)}`,'Price + 20% + 1% is the same as price + 21%.']]}},
+()=>{const b=R(2,40)*50,i=b*1.21;return{q:`The client's budget is ${e(i)} incl. VAT. What do you invoice before VAT?`,a:b,u:'€',k:[['Budget incl. VAT',e(i)],['VAT rate','21%']],f:'Your part, before 21% VAT was added on top',
+s:[[`Think backwards: your price + 21% = ${e(i)}`,'The incl. price is the excl. price with 21% added on top.'],[`So your price = ${e(i)} ÷ 1.21`,'To undo "add 21%" (× 1.21), you divide by 1.21.'],[`Estimate: take off about a sixth. ${e(i)} ÷ 6 ≈ ${e(Math.round(i/6))}, so ≈ ${e(Math.round(i*5/6))}`,'The VAT part is a bit more than one sixth of the total, so the real answer is a little lower.'],[`Answer: ${e(b)}`,`Check: ${e(b)} + 20% (${e(b*.2)}) + 1% (${e(b/100)}) = ${e(i)}.`]],w:`Just taking 21% off gives ${e(i*.79)}, which is too low.`}},
+()=>{const b=R(2,40)*50;return{q:`How much VAT goes on a ${e(b)} invoice?`,a:b*.21,u:'€',k:[['Invoice excl. VAT',e(b)],['VAT rate','21%']],f:'Just the VAT amount',
+s:[[`20%: ${e(b*.2)}`,`10% is ${e(b/10)}, doubled.`],[`1%: ${e(b/100)}`,'Move the decimal two places left.'],[`VAT = ${e(b*.2)} + ${e(b/100)} = ${e(b*.21)}`,'21% = 20% + 1%.']]}}]},
 {id:'mar',name:'Margin & markup',g:[
-()=>{const m=P([20,25,30,40,50,60]),p=R(2,20)*20,c=p*(1-m/100);return{q:`You buy for ${e(c)} and sell for ${e(p)}. What's your gross margin?`,a:m,u:'%',s:[`Profit = ${e(p)} − ${e(c)} = ${e(p-c)}`,`Margin = profit ÷ selling price = ${f(p-c)} ÷ ${f(p)}`,`= ${m}%`],w:`Dividing by the cost gives the markup (${f((p-c)/c*100)}%), not the margin.`}},
-()=>{const m=P([20,25,40,50,60,75,80]),p=R(2,20)*20,c=p*(1-m/100);return{q:`Cost is ${e(c)}. You want a ${m}% margin. What price?`,a:p,u:'€',s:[`If ${m}% of the price is profit, cost is the other ${100-m}%`,`So price = cost ÷ ${f(1-m/100)} = ${f(c)} ÷ ${f(1-m/100)} = ${e(p)}`,`Check: profit ${e(p-c)} ÷ ${e(p)} = ${m}%`],w:`Just adding ${m}% to the cost gives ${e(c*(1+m/100))}, a smaller margin.`}},
-()=>{const[k,m]=P([[20,16.7],[25,20],[50,33.3],[100,50],[200,66.7]]);return{q:`A ${k}% markup equals what margin?`,a:m,u:'%',tol:.6,s:[`Picture a cost of €100. A ${k}% markup makes the price €${100+k}`,`Profit is €${k}`,`Margin = €${k} ÷ €${100+k} ${Number.isInteger(m)?'=':'≈'} ${m}%`],w:`Markup always sounds bigger than margin. Know which one people mean.`}}]},
+()=>{const m=P([20,25,30,40,50,60]),p=R(2,20)*20,c=p*(1-m/100);return{q:`You buy for ${e(c)} and sell for ${e(p)}. What's your gross margin?`,a:m,u:'%',k:[['You buy for',e(c)],['You sell for',e(p)]],f:'What % of the selling price is your profit',
+s:[[`Profit = ${e(p)} − ${e(c)} = ${e(p-c)}`,'What you keep from each sale.'],[`Margin = profit ÷ selling price = ${f(p-c)} ÷ ${f(p)}`,'Margin is always measured against the price the customer pays.'],[`= ${m}%`,`Out of every €100 the customer pays, €${m} is yours.`]],w:`Dividing by the cost instead gives the markup (${f((p-c)/c*100)}%), not the margin.`}},
+()=>{const m=P([20,25,40,50,60,75,80]),p=R(2,20)*20,c=p*(1-m/100);return{q:`Cost is ${e(c)}. You want a ${m}% margin. What price?`,a:p,u:'€',k:[['Your cost',e(c)],['Margin you want',m+'%']],f:'The selling price that leaves you that margin',
+s:[[`The price splits into profit (${m}%) and cost (${100-m}%)`,'Every euro of the price is either profit or cost.'],[`So ${100-m}% of the price = ${e(c)}, and 1% = ${e(c)} ÷ ${100-m} = ${e(p/100)}`,'Find what 1% of the price is.'],[`Full price (100%) = ${e(p/100)} × 100 = ${e(p)}`,'Scale 1% back up to 100%.'],[`Check: profit ${e(p-c)} ÷ ${e(p)} = ${m}%`,'']],w:`Just adding ${m}% to the cost gives ${e(c*(1+m/100))}, which is a smaller margin.`}},
+()=>{const[k,m]=P([[20,16.7],[25,20],[50,33.3],[100,50],[200,66.7]]);return{q:`A ${k}% markup equals what margin?`,a:m,u:'%',tol:.6,k:[['Markup',k+'%']],f:'The same profit, measured against the price instead of the cost',
+s:[[`Pretend the cost is €100. A ${k}% markup makes the price €${100+k}`,'Using €100 makes the % and the euros the same number.'],[`Profit = €${k}`,'Price minus cost.'],[`Margin = €${k} ÷ €${100+k} ${Number.isInteger(m)?'=':'≈'} ${m}%`,'Margin divides by the price, which is bigger than the cost, so the % is smaller.']],w:'Markup always sounds bigger than margin. Ask which one someone means.'}}]},
 {id:'dis',name:'Discounts',g:[
-()=>{const d=P([10,15,20,25,30,40]),p=R(2,30)*20,a=p*(1-d/100);return{q:`${e(p)} with ${d}% off?`,a,u:'€',s:[`${d}% of ${e(p)} = ${e(p*d/100)}`,`Take it off: ${e(p)} − ${e(p*d/100)} = ${e(a)}`,`(Same as paying ${100-d}% of the price)`]}},
-()=>{const d=P([10,20,25,40,50]),o=R(2,30)*20,s=o*(1-d/100);return{q:`After ${d}% off it costs ${e(s)}. What was the original price?`,a:o,u:'€',s:[`${e(s)} is ${100-d}% of the original`,`Original = ${f(s)} ÷ ${f(1-d/100)} = ${e(o)}`,`Check: ${e(o)} − ${d}% = ${e(s)}`],w:`Adding ${d}% back gives ${e(s*(1+d/100))}, which is too low.`}},
-()=>{const a1=P([10,20,25,30,50]),a2=P([10,20,25]),k=(100-a1)*(100-a2)/100,t=100-k;return{q:`${a1}% off, then another ${a2}% off. What's the total discount?`,a:t,u:'%',tol:.6,s:[`First discount: you pay ${100-a1}%`,`Second: you pay ${100-a2}% of that → ${f((100-a1)/100)} × ${f((100-a2)/100)} = ${f(k/100)}`,`You pay ${f(k)}%, so the total is ${f(t)}% off`],w:`Not ${a1+a2}%. The second discount comes off a price that's already lower.`}}]},
+()=>{const d=P([10,15,20,25,30,40]),p=R(2,30)*20,a=p*(1-d/100);return{q:`${e(p)} with ${d}% off?`,a,u:'€',k:[['Price',e(p)],['Discount',d+'%']],f:'What the customer pays after the discount',
+s:[[`${d}% of ${e(p)} = ${e(p*d/100)}`,`10% is ${e(p/10)}. Build ${d}% from that.`],[`Take it off: ${e(p)} − ${e(p*d/100)} = ${e(a)}`,'Price minus the discount.']]}},
+()=>{const d=P([10,20,25,40,50]),o=R(2,30)*20,s=o*(1-d/100);return{q:`After ${d}% off it costs ${e(s)}. What was the original price?`,a:o,u:'€',k:[['Price after discount',e(s)],['Discount',d+'%']],f:'The price before the discount',
+s:[[`${e(s)} is what's left after ${d}% off, so it's ${100-d}% of the original`,`The discount removed ${d}%, leaving ${100-d}%.`],[`1% of the original = ${e(s)} ÷ ${100-d} = ${e(o/100)}`,'Find what 1% is.'],[`Original (100%) = ${e(o/100)} × 100 = ${e(o)}`,'Scale 1% back up to 100%.']],w:`Adding ${d}% back gives ${e(s*(1+d/100))}, which is too low.`}},
+()=>{const a1=P([10,20,25,30,50]),a2=P([10,20,25]),k=(100-a1)*(100-a2)/100,t=100-k;return{q:`${a1}% off, then another ${a2}% off. What's the total discount?`,a:t,u:'%',tol:.6,k:[['First discount',a1+'%'],['Second discount',a2+'%']],f:'One discount that does the same as both together',
+s:[[`Pretend the price is €100`,'Using €100 makes the % and the euros the same number.'],[`After ${a1}% off: €${100-a1}`,''],[`${a2}% off €${100-a1} = €${f((100-a1)*a2/100)} off, leaving €${f(k)}`,'The second discount comes off the already lower price.'],[`€100 → €${f(k)} is ${f(t)}% off in total`,'']],w:`Not ${a1+a2}%. You can't just add discounts.`}}]},
 {id:'eq',name:'Equity & valuation',g:[
-()=>{const pc=P([10,20,25,40,50]),post=R(2,20)*100,i=post*pc/100;return{q:`An investor puts in €${f(i)}k at a €${f(post-i)}k pre-money valuation. What % do they get?`,a:pc,u:'%',s:[`Post-money = pre + cash = €${f(post-i)}k + €${f(i)}k = €${f(post)}k`,`Their share = cash ÷ post-money = ${f(i)} ÷ ${f(post)}`,`= ${pc}%`],w:`Dividing by the pre-money gives ${f(i/(post-i)*100)}%, which is too high.`}},
-()=>{const o=P([100,80,60,50,40]),g=P([10,20,25]),a=o*(1-g/100);return{q:`You own ${o}%. A new round sells ${g}% of the company. What's your stake after?`,a,u:'%',s:[`New shares dilute everyone. You keep ${100-g}% of your stake`,`${o}% × ${f(1-g/100)}`,`= ${f(a)}%`]}},
-()=>{const p=P([5,10,20,25]),i=R(1,20)*10,post=i/(p/100);return{q:`Offer: €${f(i)}k for ${p}%. What's the post-money valuation?`,a:post,u:'€k',s:[`Post-money = cash ÷ share`,`€${f(i)}k ÷ ${f(p/100)} = €${f(post)}k`,`Pre-money = €${f(post)}k − €${f(i)}k = €${f(post-i)}k`]}},
-()=>{const s=P([5,10,20,25,30,40]),v=R(1,20)*100;return{q:`You hold ${s}% of a company valued at €${f(v)}k. What's your stake worth?`,a:v*s/100,u:'€k',s:s===10?[`10% of €${f(v)}k = €${f(v/10)}k`]:[`10% of €${f(v)}k = €${f(v/10)}k`,`${s}% is ${f(s/10)} × that = €${f(v*s/100)}k`],w:`It's only paper value until someone actually buys.`}}]},
+()=>{const pc=P([10,20,25,40,50]),post=R(2,20)*100,i=post*pc/100;return{q:`An investor puts in €${f(i)}k at a €${f(post-i)}k pre-money valuation. What % do they get?`,a:pc,u:'%',k:[['Investment',`€${f(i)}k`],['Pre-money valuation',`€${f(post-i)}k`]],f:"The investor's share of the company",
+s:[[`Company value after the cash: €${f(post-i)}k + €${f(i)}k = €${f(post)}k`,'This is the post-money valuation. The company now includes their cash.'],[`Their share = €${f(i)}k ÷ €${f(post)}k`,'They own the part of the new total that their money makes up.'],[`= ${pc}%`,'']],w:`Dividing by the pre-money gives ${f(i/(post-i)*100)}%, which is too high.`}},
+()=>{const o=P([100,80,60,50,40]),g=P([10,20,25]),a=o*(1-g/100);return{q:`You own ${o}%. A new round sells ${g}% of the company. What's your stake after?`,a,u:'%',k:[['You own',o+'%'],['New round sells',g+'%']],f:'Your % after the new investor comes in',
+s:[[`The new investor takes ${g}%. Everyone else now shares the other ${100-g}%`,'New shares are created, so all existing owners shrink by the same proportion.'],[`Your slice shrinks the same way: ${o}% × ${f(1-g/100)}`,`You keep ${100-g}% of what you had.`],[`= ${f(a)}%`,'']]}},
+()=>{const p=P([5,10,20,25]),i=R(1,20)*10,post=i/(p/100);return{q:`Offer: €${f(i)}k for ${p}%. What's the post-money valuation?`,a:post,u:'€k',k:[['Investment',`€${f(i)}k`],['Share they get',p+'%']],f:'What the whole company is worth after the deal',
+s:[[`${p}% of the company costs €${f(i)}k`,'Their cash buys that slice.'],[`So 1% = €${f(i)}k ÷ ${p} = €${f(i/p)}k`,'Find what 1% is worth.'],[`100% = €${f(i/p)}k × 100 = €${f(post)}k`,'Scale up to the whole company. That is the post-money valuation.'],[`Pre-money = €${f(post)}k − €${f(i)}k = €${f(post-i)}k`,'What it was worth before their cash went in.']]}},
+()=>{const s=P([5,10,20,25,30,40]),v=R(1,20)*100;return{q:`You hold ${s}% of a company valued at €${f(v)}k. What's your stake worth?`,a:v*s/100,u:'€k',k:[['Your share',s+'%'],['Company value',`€${f(v)}k`]],f:'What your slice is worth in euros',
+s:s===10?[[`10% of €${f(v)}k = €${f(v/10)}k`,'Move the decimal one place left.']]:[[`10% of €${f(v)}k = €${f(v/10)}k`,'Move the decimal one place left.'],[`${s}% = ${f(s/10)} × €${f(v/10)}k = €${f(v*s/100)}k`,`${s}% is ${f(s/10)} lots of 10%.`]],w:"It's only paper value until someone actually buys."}}]},
 {id:'be',name:'Break-even',g:[
-()=>{const c=P([5,10,15,20,25,40,50]),v=R(1,12)*5,p=v+c,u=R(2,30)*10,fx=c*u;return{q:`Fixed costs are ${e(fx)}/month. You sell at ${e(p)}, and each unit costs ${e(v)} to make. How many units to break even?`,a:u,u:'units',s:[`Each sale contributes ${e(p)} − ${e(v)} = ${e(c)}`,`Units = fixed costs ÷ contribution = ${f(fx)} ÷ ${f(c)}`,`= ${u} units`],w:`Dividing by the full price (${e(p)}) ignores your unit costs and undercounts.`}},
-()=>{const pr=P([60,65,150,200,250]),fx=pr*R(2,10);return{q:`Monthly costs are ${e(fx)} and one project pays ${e(pr)}. How many projects to cover your costs?`,a:fx/pr,u:'projects',s:[`${e(fx)} ÷ ${e(pr)}`,`= ${fx/pr} projects`,`Project ${fx/pr+1} is your first profit`]}}]},
+()=>{const c=P([5,10,15,20,25,40,50]),v=R(1,12)*5,p=v+c,u=R(2,30)*10,fx=c*u;return{q:`Fixed costs are ${e(fx)}/month. You sell at ${e(p)}, and each unit costs ${e(v)} to make. How many units to break even?`,a:u,u:'units',k:[['Fixed costs / month',e(fx)],['Selling price',e(p)],['Cost per unit',e(v)]],f:'How many sales it takes to cover the fixed costs',
+s:[[`Each sale leaves ${e(p)} − ${e(v)} = ${e(c)}`,'This is the contribution: what one sale adds after paying for the unit itself.'],[`${e(fx)} ÷ ${e(c)}`,`How many ${e(c)} pieces does it take to fill the ${e(fx)} bill?`],[`= ${u} units`,`Sale number ${u+1} is your first real profit.`]],w:`Dividing by the full price (${e(p)}) forgets the unit cost and gives too few units.`}},
+()=>{const pr=P([60,65,150,200,250]),fx=pr*R(2,10);return{q:`Monthly costs are ${e(fx)} and one project pays ${e(pr)}. How many projects to cover your costs?`,a:fx/pr,u:'projects',k:[['Monthly costs',e(fx)],['Pay per project',e(pr)]],f:'How many projects cover the costs',
+s:[[`${e(fx)} ÷ ${e(pr)} = ${fx/pr}`,'How many times does one project fit into your costs?'],[`Project ${fx/pr+1} is your first profit`,'Everything after break-even is yours.']]}}]},
 {id:'rate',name:'Rates & income',g:[
-()=>{const r=R(6,16)*25,d=P([10,12,15,16,20]),m=r*d;return{q:`You want ${e(m)}/month and have ${d} billable days. What's your day rate?`,a:r,u:'€/day',s:[`Day rate = ${e(m)} ÷ ${d}`,...DS[d](m,r)]}},
-()=>{const h=P([8,10,12,16,20,25,40]),hr=R(5,24)*5,F=hr*h;return{q:`A project pays ${e(F)} and takes ${h} hours in total. What's your effective hourly rate?`,a:hr,u:'€/hr',s:[`Hourly = fee ÷ hours = ${f(F)} ÷ ${h}`,`= ${e(hr)}/hr`],w:`Count calls, revisions and admin in the hours, or the rate looks better than it is.`}},
-()=>{const hr=P([12,13,14,15,16,18,20]),h=P([12,16,20,24]),a=hr*h*4;return{q:`${e(hr)}/hr at ${h} hours a week. How much over 4 weeks?`,a,u:'€',s:[`Per week: ${hr} × ${h} = ${e(hr*h)}`,`× 4 weeks = ${e(a)}`,`A calendar month is ~4.33 weeks, so a month is about ${e(Math.round(hr*h*4.33))}`]}}]},
+()=>{const r=R(6,16)*25,d=P([10,12,15,16,20]),m=r*d;return{q:`You want ${e(m)}/month and have ${d} billable days. What's your day rate?`,a:r,u:'€/day',k:[['Monthly target',e(m)],['Billable days',String(d)]],f:'How much to charge per day',
+s:[[`Day rate = ${e(m)} ÷ ${d}`,'Spread your monthly target over the days you can actually bill.'],...DS[d](m,r)]}},
+()=>{const h=P([8,10,12,16,20,25,40]),hr=R(5,24)*5,F=hr*h;return{q:`A project pays ${e(F)} and takes ${h} hours in total. What's your effective hourly rate?`,a:hr,u:'€/hr',k:[['Fee',e(F)],['Hours spent',String(h)]],f:'What you really earn per hour',
+s:[[`Hourly = ${e(F)} ÷ ${h}`,'What you get, divided by the time it took.'],[`= ${e(hr)} per hour`,`Check: ${e(hr)} × ${h} = ${e(F)}.`]],w:'Count calls, revisions and admin in the hours, or the rate looks better than it is.'}},
+()=>{const hr=P([12,13,14,15,16,18,20]),h=P([12,16,20,24]),a=hr*h*4;return{q:`${e(hr)}/hr at ${h} hours a week. How much over 4 weeks?`,a,u:'€',k:[['Hourly pay',e(hr)],['Hours a week',String(h)]],f:'What you earn in 4 weeks',
+s:[[`One week: ${hr} × ${h} = ${e(hr*h)}`,`Tip: ${hr} × ${h} = ${hr} × ${h/2} × 2 = ${hr*h/2} × 2.`],[`Four weeks: ${e(hr*h)} × 4 = ${e(a)}`,'× 4 is doubling twice.'],[`A real month is about ${e(Math.round(hr*h*4.33))}`,'A month is about 4.33 weeks, a bit more than 4.']]}}]},
 {id:'roi',name:'ROI & payback',g:[
-()=>{const s=R(1,20)*500,r=P([10,20,25,30,50,60,100,150]),b=s*(1+r/100);return{q:`You spend ${e(s)} on a campaign and it brings in ${e(b)} (no other costs). What's the ROI?`,a:r,u:'%',s:[`Gain = ${e(b)} − ${e(s)} = ${e(b-s)}`,`ROI = gain ÷ cost = ${f(b-s)} ÷ ${f(s)}`,`= ${r}%`],w:`ROI is the gain over cost, not the total you got back (that would be ${f(b/s*100)}%).`}},
-()=>{const mo=R(2,20)*50,m=P([3,4,6,8,10,12,18,24]),i=mo*m;return{q:`A ${e(i)} investment earns ${e(mo)}/month profit. How many months to pay back?`,a:m,u:'months',s:[`Payback = investment ÷ monthly profit`,`${e(i)} ÷ ${e(mo)} = ${m} months`]}}]},
+()=>{const s=R(1,20)*500,r=P([10,20,25,30,50,60,100,150]),b=s*(1+r/100);return{q:`You spend ${e(s)} on a campaign and it brings in ${e(b)} (no other costs). What's the ROI?`,a:r,u:'%',k:[['You spent',e(s)],['It brought in',e(b)]],f:'Your profit as a % of what you spent',
+s:[[`Profit = ${e(b)} − ${e(s)} = ${e(b-s)}`,'What you gained on top of getting your money back.'],[`ROI = ${e(b-s)} ÷ ${e(s)}`,'Compare the gain to what you put in.'],[`= ${r}%`,`Every €100 you spent earned €${r} extra.`]],w:`ROI is the gain compared to the cost, not everything you got back (that would be ${f(b/s*100)}%).`}},
+()=>{const mo=R(2,20)*50,m=P([3,4,6,8,10,12,18,24]),i=mo*m;return{q:`A ${e(i)} investment earns ${e(mo)}/month profit. How many months to pay back?`,a:m,u:'months',k:[['Investment',e(i)],['Profit per month',e(mo)]],f:'How many months until you have your money back',
+s:[[`${e(i)} ÷ ${e(mo)} = ${m}`,'How many months of profit does it take to fill the investment?'],[`Check: ${e(mo)} × ${m} = ${e(i)}`,'']]}}]},
 {id:'gr',name:'Growth & trading',g:[
-()=>{const r=P([3,4,6,8,9,12,18,24]);return{q:`At ${r}% a year, roughly how many years until your money doubles?`,a:72/r,u:'years',tol:.3,s:[`Rule of 72: years to double ≈ 72 ÷ yearly %`,`72 ÷ ${r} = ${f(72/r)} years`]}},
-()=>{const x=R(1,20)*1000,g=P([5,10,20,50]),y1=x*(1+g/100),y2=y1*(1+g/100);return{q:`${e(x)} grows ${g}% a year for 2 years. What's the end value?`,a:y2,u:'€',s:[`Year 1: ${e(x)} + ${g}% (${e(x*g/100)}) = ${e(y1)}`,`Year 2: ${e(y1)} + ${g}% (${e(y1*g/100)}) = ${e(y2)}`],w:`Not ${e(x*(1+2*g/100))}. Year 2 grows on the bigger number.`}},
-()=>{const[l,a]=P([[10,11.1],[20,25],[25,33.3],[40,66.7],[50,100]]);return{q:`Your account drops ${l}%. What gain gets you back to even?`,a,u:'%',tol:.6,s:[`After −${l}% you have ${100-l}% left`,`Gain needed = loss ÷ what's left = ${l} ÷ ${100-l}`,`${Number.isInteger(a)?'=':'≈'} ${a}%`],w:`Losses cost more than they look. Protect the downside first.`}}]}
+()=>{const r=P([3,4,6,8,9,12,18,24]);return{q:`At ${r}% a year, roughly how many years until your money doubles?`,a:72/r,u:'years',tol:.3,k:[['Growth per year',r+'%']],f:'Years until the money is 2×',
+s:[[`Rule of 72: 72 ÷ ${r}`,'A shortcut investors use. It works well for rates from about 2% to 20%.'],[`= ${f(72/r)} years`,'']]}},
+()=>{const x=R(1,20)*1000,g=P([5,10,20,50]),y1=x*(1+g/100),y2=y1*(1+g/100);return{q:`${e(x)} grows ${g}% a year for 2 years. What's the end value?`,a:y2,u:'€',k:[['Start',e(x)],['Growth',g+'% a year'],['Time','2 years']],f:'What you have after 2 years',
+s:[[`Year 1: ${g}% of ${e(x)} = ${e(x*g/100)}, so you have ${e(y1)}`,'Add the growth to what you started with.'],[`Year 2: ${g}% of ${e(y1)} = ${e(y1*g/100)}, so you have ${e(y2)}`,"Year 2 grows on the new, bigger amount. That's compounding."]],w:`Not ${e(x*(1+2*g/100))}. Year 2 grows on the bigger number.`}},
+()=>{const[l,a]=P([[10,11.1],[20,25],[25,33.3],[40,66.7],[50,100]]);return{q:`Your account drops ${l}%. What gain gets you back to even?`,a,u:'%',tol:.6,k:[['Loss',l+'%']],f:'The % gain needed to get back to where you started',
+s:[[`Pretend you start with €100. After −${l}%: €${100-l}`,'Using €100 makes the % and the euros the same number.'],[`To get back to €100 you need +€${l}`,''],[`€${l} out of €${100-l} ${Number.isInteger(a)?'=':'≈'} ${a}%`,'The gain is measured on the smaller amount, so the % is bigger than the loss.']],w:'Losses cost more than they look. Protect the downside first.'}}]}
 ];
 
 /* ---------- lessons ---------- */
@@ -356,7 +393,7 @@ el.textContent=(a?Number(a).toLocaleString('en-GB'):'0')+(b!==undefined?'.'+b:''
 const next=()=>{const id=P([...sel]),t=T.find(x=>x.id===id),q=P(t.g)();q.a=Math.round(q.a*100)/100;
 cur={...q,t:t.id,name:t.name};done=false;inp='';disp();
 $('#topic').textContent=t.name;$('#q').textContent=q.q;$('#unit').textContent=q.u;drawCombo();
-$('#fb').hidden=true;$('#skip').hidden=false;$('#go').textContent='Check';$('#pad').classList.remove('done');$('#mid').scrollTop=0;drawProg();
+$('#fb').hidden=true;$('#brk').hidden=true;$('#skip').hidden=false;$('#go').textContent='Check';$('#pad').classList.remove('done');$('#mid').scrollTop=0;drawProg();
 start=performance.now();clearInterval(tick);$('#time').textContent='0s';
 tick=setInterval(()=>{$('#time').textContent=Math.floor((performance.now()-start)/1000)+'s'},250)};
 const begin=m=>{mode=m;res=[];streak=0;sxp=0;lv0=lvl(S.xp).n;show('play');next()};
@@ -374,11 +411,11 @@ xl=`+${gain} XP`+(s<5?' · lightning bonus':s<10?' · speed bonus':'')+(mult>1?`
 const p=$('#pop');p.textContent='+'+gain+' XP';p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
 else{xl=streak>=3?`Combo of ${streak} lost`:'';streak=0}
 S.xp+=gain;sxp+=gain;if(S.bc>=10)award('c10');save();
-const ans=fmtU(a,cur.u);res.push({ok,s,name:cur.name,q:cur.q,ans,st:cur.s,w:cur.w});
+const ans=fmtU(a,cur.u);res.push({ok,s,name:cur.name,q:cur.q,ans,cq:cur});
 const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':close?'near':'bad');
 $('#verdict').textContent=skip?`Skipped. Answer: ${ans}`:ok?`Correct in ${s.toFixed(1)}s`:close?`Close. Exact answer: ${ans}`:`Not quite. Answer: ${ans}`;
 $('#xpline').textContent=xl;$('#xpline').hidden=!xl;
-$('#steps').innerHTML=ol(cur.s);const tr=$('#trap');tr.hidden=!cur.w;if(cur.w)tr.innerHTML='<b>Watch out:</b> '+esc(cur.w);
+$('#brk').innerHTML=brk(cur);$('#brk').hidden=false;
 done=true;$('#skip').hidden=true;$('#pad').classList.add('done');drawCombo();
 $('#go').textContent=mode==='session'&&res.length>=N?'See results':'Next question';buzz(ok?15:[30,40,30]);drawProg()};
 
@@ -400,7 +437,7 @@ $('#sban').innerHTML=ban;
 $('#sxp').textContent=`+${sxp} XP this session`;$('#slv').textContent=`Level ${l.n} · ${l.t}`;
 $('#sxpi').style.width=Math.min(100,(S.xp-l.lo)/(l.hi-l.lo)*100)+'%';$('#sxpt').textContent=`${l.hi-S.xp} XP to next level`;
 const m=res.filter(r=>!r.ok);
-$('#missed').innerHTML=m.length?'<h2>Go through your misses</h2>'+m.map(r=>`<div class="miss"><p>${esc(r.q)}</p><b>${esc(r.ans)}</b><ol class="steps">${ol(r.st)}</ol>${r.w?`<p class="trap"><b>Watch out:</b> ${esc(r.w)}</p>`:''}</div>`).join(''):'';
+$('#missed').innerHTML=m.length?'<h2>Go through your misses</h2>'+m.map(r=>`<div class="miss"><p>${esc(r.q)}</p><b>${esc(r.ans)}</b>${brk(r.cq)}</div>`).join(''):'';
 show('sum');$('#sum').scrollTop=0;drawHome();drawStats();buzz([20,60,20,60,40])};
 
 const key=k=>{if(k==='go'){if(!done)check();else if(mode==='session'&&res.length>=N)finish();else next();return}
