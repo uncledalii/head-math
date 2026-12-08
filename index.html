@@ -115,6 +115,9 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
 .bd.off{opacity:.4}.bd.off .ic{background:var(--line);color:var(--mute)}
 #msg{color:var(--mute);font-size:14px;min-height:1.2em;margin:8px 0 0}
 /* learn */
+.tutor{display:block;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--acc);border-radius:14px;padding:14px;margin:14px 0 0;font-weight:700;font-size:15px}
+.tutor.big2{text-align:left;background:rgba(238,91,64,.1);margin:0 0 14px}.tutor.big2 b{display:block;font-size:17px}.tutor.big2 span{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + 14px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:9;white-space:nowrap}
 .card{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0}
 .card h2{margin:0 0 8px;font-size:19px;line-height:1.25}
 .card>p{margin:0 0 10px;color:var(--soft);line-height:1.5}
@@ -201,6 +204,7 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
   <div class="scroll" id="llist">
     <h1>Learn</h1>
     <p class="sub">Picture it, see it step by step, then test yourself. Start with Head tricks.</p>
+    <a class="tutor big2" href="https://claude.ai/artifact/96iNrFiWXBAjWPVL3VUn7c" target="_blank" rel="noopener" data-ctx=""><b>Ask the tutor</b><span>Stuck on something? Ask in your own words and get a picture, steps and a practice question.</span></a>
     <div id="tlist"></div>
   </div>
   <div class="scroll" id="lesson" hidden></div>
@@ -225,11 +229,12 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:20px 0 6px;text-trans
     <div id="hist"></div>
     <button class="ghost" id="reset" type="button" style="margin-top:22px">Reset all progress</button>
     <p id="msg"></p>
-    <p class="note" style="margin-top:18px;text-align:center">Head Math · version 5 (3 Dec)</p>
+    <p class="note" style="margin-top:18px;text-align:center">Head Math · version 6 (8 Dec)</p>
   </div>
 </section>
 </div>
 
+<div id="toast" hidden></div>
 <nav class="tabs">
   <button class="on" data-t="train" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Train</button>
   <button data-t="learn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></svg>Learn</button>
@@ -247,6 +252,8 @@ const fmtU=(a,u)=>u==='€'?e(a):u==='%'?f(a)+'%':u==='€k'?'€'+f(a)+'k':f(a)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
 const ol=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+const TURL='https://claude.ai/artifact/96iNrFiWXBAjWPVL3VUn7c';
+const tutorBtn=(ctx,label)=>`<a class="tutor" href="${TURL}" target="_blank" rel="noopener" data-ctx="${esc(ctx)}">${esc(label)} →</a>`;
 const brk=q=>`<div class="kn"><p class="bh">What you know</p>${q.k.map(x=>`<div class="kr"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}<p class="bh">What you need</p><p class="need">${esc(q.f)}</p></div>
 <p class="bh">How to work it out</p><ol class="steps">${q.s.map(x=>`<li><b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}</li>`).join('')}</ol>${q.w?`<p class="trap"><b>Watch out:</b> ${esc(q.w)}</p>`:''}`;
 
@@ -548,7 +555,7 @@ const ans=fmtU(a,cur.u);res.push({ok,s,name:cur.name,q:cur.q,ans,cq:cur});
 const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':close?'near':'bad');
 $('#verdict').textContent=skip?`Skipped. Answer: ${ans}`:ok?`Correct in ${s.toFixed(1)}s`:close?`Close. Exact answer: ${ans}`:`Not quite. Answer: ${ans}`;
 $('#xpline').textContent=xl;$('#xpline').hidden=!xl;
-$('#brk').innerHTML=brk(cur);$('#brk').hidden=false;
+$('#brk').innerHTML=brk(cur)+tutorBtn(`Explain this question from my Head Math app. I don't fully get it yet.\n\nQuestion: ${cur.q}\nCorrect answer: ${ans}\nMy answer: ${skip?'skipped':inp||'none'}\nThe app's method: ${cur.s.map((x,i)=>(i+1)+'. '+x[0]).join(' ')}`,'Still confused? Ask the tutor');$('#brk').hidden=false;
 done=true;$('#skip').hidden=true;$('#pad').classList.add('done');drawCombo();
 $('#go').textContent=mode==='session'&&res.length>=N?'See results':'Next question';buzz(ok?15:[30,40,30]);drawProg()};
 
@@ -603,6 +610,7 @@ if(l.formula)h+=`<div class="card"><p class="kick">The formula</p><div class="fo
 for(const s of l.sec){h+=`<div class="card"><h2>${esc(s.h)}</h2>${s.x?paras(s.x):''}${s.fig?`<div class="fig">${s.fig()}</div>`:''}${s.cap?`<p class="cap">${esc(s.cap)}</p>`:''}${s.tbl?tblH(s.tbl):''}${s.ex?`<div class="ex"><p class="kick">Worked example</p><p class="ext">${esc(s.ex.t)}</p>${stepsH(s.ex.s)}</div>`:''}${s.list?`<ul class="list">${s.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}
 h+=`<div class="card warn"><p class="kick">Watch out</p><p>${esc(l.trap)}</p></div><div class="card deal"><p class="kick">Use it in a deal</p><p>${esc(l.deal)}</p></div>`;
 h+=`<div class="card"><h2>Quick check</h2><p class="cap">+5 XP for each one you get right the first time.</p>${l.quiz.map((q,i)=>`<div class="qz" data-i="${i}"><p class="qq">${esc(q.q)}</p>${q.o.map((o,j)=>`<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}<p class="qw" hidden></p></div>`).join('')}</div>`;
+h+=tutorBtn(`I'm on the "${nm}" lesson in Head Math. Something doesn't make sense yet: `,`Ask the tutor about ${nm}`);
 if(inT)h+=`<button class="primary" type="button" id="lgo">Practice ${esc(nm)} (10 questions)</button>`;
 else h+=`<button class="primary" type="button" id="lnext">Next: Percentages →</button>`;
 const el=$('#lesson');el.innerHTML=h;$('#llist').hidden=true;el.hidden=false;el.scrollTop=0;
@@ -640,6 +648,8 @@ sel=new Set([c[0]]);drawChips();tab('train');begin('session')});
 $('#reset').addEventListener('click',ev=>{if(!resetArm){resetArm=true;ev.target.textContent='Tap again to reset everything';setTimeout(()=>{resetArm=false;ev.target.textContent='Reset all progress'},3000);return}
 S={};init();save();resetArm=false;ev.target.textContent='Reset all progress';$('#msg').textContent='Progress cleared.';drawStats();drawHome()});
 
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3500)};
+document.addEventListener('click',ev=>{const a=ev.target.closest('a.tutor');if(!a)return;const c=a.dataset.ctx;if(c){try{navigator.clipboard.writeText(c).then(()=>toast('Copied. Paste it into the tutor.')).catch(()=>{})}catch(_){}}});
 drawChips();drawHome();drawStats();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
